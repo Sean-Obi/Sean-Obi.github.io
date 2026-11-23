@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sean Obi Portfolio</title>
+<meta name="description" content="Sean Obi, MEng Molecular Bioengineering, Imperial College London. A mix of personal, university and research projects, grouped by the kind of work they involve.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Open+Sans:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE   a personal portfolio read by admissions tutors: calm, exact, his own print piece moved to the web
+   IDEA    the Canva portfolio itself: dot-matrix display lettering, navy and blue colour fields, one project per spread
+   PICTURE the cover (neuron banner over the dot-matrix PORTFOLIO wordmark); every project leads with its own figures
+   COLOUR  white pages, navy #0d2146 ink and bands, deep #003a88, royal #2f62c8, light #c4d6f2, pale #ecf2fa
+   TYPE    Bricolage Grotesque 700 for headings and labels, Open Sans for body, as in the PDF
+   LAYOUT  each spread is text 5 / figures 7 above 900px; on phones one column, text then figures */
+:root{color-scheme:light;--navy:#0d2146;--deep:#003a88;--royal:#2f62c8;--mid:#7fa3e0;--light:#c4d6f2;--pale:#ecf2fa;--muted:#4b5668;--rule:#d3dbe7;--disp:"Bricolage Grotesque","Arial Narrow",system-ui,sans-serif;--text:"Open Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:#fff;color:var(--navy);font:16.5px/1.65 var(--text);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,h4,h5{font-family:var(--disp);font-weight:700;margin:0;letter-spacing:-.02em;line-height:1.06;text-wrap:balance}
+p{margin:0 0 1em}
+.wrap{max-width:1240px;margin-inline:auto}
+.band{padding-block:clamp(44px,6.5vw,96px);padding-inline:max(5vw,16px)}
+.pix{display:block;fill:currentColor}
+.cover{background:var(--navy);color:#eef3fb}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:18px 28px;padding:30px max(5vw,16px) 38px;font:700 14.5px/1.5 var(--disp)}
+.meta b{display:block;color:var(--mid)}
+.meta a{text-decoration:none}
+.meta a:hover{text-decoration:underline}
+.banner{width:100%;height:clamp(140px,21vw,300px);object-fit:cover}
+.stripes{height:15px;background:linear-gradient(var(--royal) 0 40%,var(--mid) 40%)}
+.name{padding:clamp(56px,10vw,140px) max(5vw,16px) clamp(40px,5vw,64px)}
+.name h1{font-size:clamp(21px,2.2vw,27px);letter-spacing:0;color:var(--light);margin-bottom:16px}
+.name .pix{width:min(100%,900px);color:#fff}
+.nav{background:var(--navy);border-top:1px solid #22345c;z-index:20;padding-inline:max(5vw,16px)}
+.nav .wrap{display:flex;gap:4px 26px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+.nav a{flex:none;color:var(--light);text-decoration:none;font:700 15px/1 var(--disp);padding:17px 0 14px;border-bottom:3px solid transparent}
+.nav a:hover,.nav a[aria-current]{color:#fff;border-color:var(--mid)}
+.nav .home{color:#fff;margin-right:auto}
+@media(min-width:900px){.nav{position:sticky;top:0}}
+.about{background:var(--pale)}
+.about .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(28px,6vw,88px);align-items:center}
+.about img{width:100%;border-radius:12px}
+.about h2{font-size:clamp(44px,6vw,74px);color:var(--royal);margin-bottom:26px}
+.about p{font-size:17px;max-width:64ch}
+.about .rule{height:4px;background:var(--royal);border-radius:2px;max-width:540px;margin-top:30px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.card{border-radius:8px;padding:22px 22px 24px;color:#fff}
+.card .pix{height:50px;width:auto;margin-bottom:20px}
+.card h3{font-size:23px;margin-bottom:14px;letter-spacing:-.01em}
+.card ul{list-style:none;margin:0;padding:0;font:700 15px/1.35 var(--disp)}
+.card li{margin:0 0 9px}
+.card li a,.card h3 a{text-decoration:none}
+.card li a:hover{text-decoration:underline}
+.c1{background:var(--navy)}.c2{background:var(--deep)}.c3{background:var(--royal)}.c4{background:var(--light);color:var(--navy)}
+.cfoot{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:28px;margin-top:clamp(40px,7vw,96px)}
+.cfoot p{max-width:25em;margin:0;font-size:17px}
+.cfoot .pix{width:min(100%,560px);color:var(--navy)}
+.divider{color:#fff}
+.divider .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:end}
+.divider .pix{width:min(100%,420px);color:var(--mid)}
+.divider h2{font-size:clamp(42px,6.4vw,86px);padding-bottom:20px;border-bottom:3px solid var(--light);align-self:center;margin-bottom:12%}
+.d1{background:var(--royal)}.d1 .pix{color:var(--light)}
+.d2{background:var(--deep)}.d3{background:var(--navy)}
+.d4{background:var(--light);color:var(--navy)}.d4 h2{border-color:var(--royal)}
+.grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4.6vw,68px);align-items:start}
+.grid.wide{grid-template-columns:minmax(0,4fr) minmax(0,8fr)}
+.media{display:grid;gap:30px}
+.sticky{position:sticky;top:84px}
+.proj+.proj{border-top:1px solid var(--rule)}
+.eyebrow{font:700 14.5px/1.4 var(--disp);color:var(--royal);margin:0 0 12px}
+.eyebrow span{display:block}
+.proj h3{font-size:clamp(30px,3.3vw,42px);margin-bottom:24px}
+.part{margin-top:clamp(56px,7vw,100px);padding-top:clamp(44px,5vw,68px);border-top:1px solid var(--rule)}
+.proj h4{font-size:clamp(26px,2.7vw,34px);margin-bottom:22px}
+.specs{margin:30px 0 0;display:grid;grid-template-columns:7.2em minmax(0,1fr);border-bottom:1px solid var(--rule)}
+.specs dt,.specs dd{margin:0;padding:12px 0;border-top:1px solid var(--rule)}
+.specs dt{font:700 14.5px/1.55 var(--disp);color:var(--muted);padding-right:14px}
+.specs dd{font-size:15.5px;line-height:1.55}
+.repo{display:inline-block;margin-top:26px;font:700 15.5px/1.4 var(--disp);color:var(--royal);text-underline-offset:4px;overflow-wrap:anywhere}
+figure{margin:0}
+.zoom{all:unset;display:block;width:100%;cursor:zoom-in;border-radius:8px;overflow:hidden}
+.zoom:focus-visible{outline:3px solid var(--royal);outline-offset:3px}
+.zoom img{width:100%}
+figcaption{font:600 13.5px/1.45 var(--disp);color:var(--muted);margin-top:10px}
+.figtitle{font:700 15.5px/1.35 var(--disp);margin:0 0 10px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tiles.one{grid-template-columns:minmax(0,1fr)}
+.tile{border-radius:8px;padding:18px 18px 20px;font:700 14px/1.35 var(--disp);color:#fff}
+.tile b{display:block;font-size:clamp(24px,2.5vw,34px);line-height:1.05;margin-bottom:10px;letter-spacing:-.01em;text-wrap:balance}
+.t1{background:var(--navy)}.t2{background:var(--royal)}.t3{background:var(--light);color:var(--navy)}.t4{background:var(--deep)}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}
+.flow span{flex:1 1 6.5em;display:flex;align-items:center;justify-content:center;text-align:center;background:var(--navy);color:#fff;border-radius:6px;padding:10px 12px;font:700 14px/1.3 var(--disp)}
+.flow span.hi{background:var(--royal)}
+.flow i{align-self:center;font:700 16px/1 var(--disp);font-style:normal;color:var(--royal)}
+.quad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.dark{background:var(--navy);color:#fff}
+.dark .eyebrow,.dark figcaption,.dark .specs dt{color:var(--light)}
+.dark .specs,.dark .specs dt,.dark .specs dd{border-color:rgba(196,214,242,.32)}
+.dark .repo{color:#fff}
+.dark .t1{background:var(--deep)}
+.body-fig{max-width:330px;margin-top:34px}
+.body-fig img{border-radius:8px}
+.vitals h5{font:700 16.5px/1.3 var(--disp);color:var(--royal);margin:24px 0 4px}
+.vitals p{margin:0}
+.shield{background:var(--navy);color:#fff;border-radius:8px;padding:22px 22px 8px;align-self:stretch}
+.shield h5{font-size:25px;margin-bottom:12px}
+.shield p{font:700 15px/1.45 var(--disp);color:var(--light);margin:0 0 14px}
+.shield ul{list-style:none;margin:0;padding:0;font:700 15.5px/1.4 var(--disp)}
+.shield li{border-top:1px solid rgba(196,214,242,.32);padding:12px 0}
+.hbars{margin-top:34px}
+.hbars .row{display:grid;grid-template-columns:6.6em minmax(0,1fr) 2.6em;align-items:center;gap:10px;font:700 14px/1.2 var(--disp);margin:8px 0}
+.hbars .track{height:12px;background:#e3eaf5;border-radius:3px;overflow:hidden}
+.hbars .fill{height:100%;background:var(--royal);border-radius:3px;min-width:2px}
+.hbars .v{text-align:right;font-variant-numeric:tabular-nums}
+.vbars{background:var(--pale);border-radius:8px;padding:22px clamp(10px,2vw,22px) 16px}
+.vbars .plot,.vbars .keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,2.2vw,26px)}
+.vbars .plot{height:230px;align-items:end;border-bottom:1.5px solid var(--navy)}
+.vbars .col{height:100%;display:flex;flex-direction:column;justify-content:flex-end;text-align:center}
+.vbars .val{font:700 16px/1 var(--disp);margin-bottom:7px;white-space:nowrap}
+.vbars .bar{border-radius:4px 4px 0 0}
+.vbars .keys{text-align:center;font:700 13px/1.3 var(--disp);color:var(--muted);margin-top:8px}
+.vbars .keys b{display:block;font-size:15px;color:var(--navy)}
+.cite{border:1.5px solid var(--royal);border-radius:10px;padding:16px 18px;margin-top:30px;font-size:15px;line-height:1.6}
+.cite b{display:block;font:700 15.5px/1.4 var(--disp);margin-bottom:6px}
+.poster{margin-top:clamp(48px,6vw,80px)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;list-style:none;margin:0;padding:0}
+.steps li{display:flex;gap:9px;align-items:center;border-radius:6px;padding:10px 12px;color:#fff;font:700 14.5px/1.25 var(--disp)}
+.steps li b{font-size:21px}
+.s1{background:var(--navy)}.s2{background:var(--deep)}.s3{background:var(--royal)}
+.gb .pix{height:44px;width:auto;color:var(--navy);margin:6px 0 14px}
+.dual{display:grid;grid-template-columns:minmax(0,1.15fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:8px;background:var(--pale);border-radius:8px;padding:12px;margin-top:28px}
+.dual .stack{display:grid;gap:8px}
+.dual .box{border-radius:6px;padding:10px 12px;font:700 14.5px/1.25 var(--disp);color:#fff}
+.dual .box small{display:block;font-size:13px;margin-top:4px}
+.dual i{align-self:center;justify-self:center;font:700 16px/1 var(--disp);font-style:normal;color:var(--royal)}
+.b1{background:var(--navy)}.b2{background:var(--deep)}.b3{background:var(--royal)}.dual .b4{background:#fff;color:var(--navy);border:1px solid var(--rule)}
+.label{font:700 14px/1.3 var(--disp);color:var(--muted);margin:34px 0 12px}
+.games{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,1.8vw,22px)}
+.game small{display:block;margin-top:12px;font:700 13px/1.2 var(--disp);color:var(--royal)}
+.game h5{font-size:19px;margin:3px 0 10px;letter-spacing:-.01em}
+.keys{display:flex;flex-wrap:wrap;gap:6px}
+kbd{font:700 13px/1 var(--disp);border:1px solid #b9c3d3;border-bottom-width:2px;border-radius:5px;padding:6px 9px;background:#fff;color:var(--navy);white-space:nowrap}
+.levels{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.levels li{display:flex;gap:12px;align-items:center;border-radius:6px;padding:10px 14px;font:700 16.5px/1.25 var(--disp);color:#fff}
+.levels b{font-size:25px}
+.levels .s4{background:var(--light);color:var(--navy)}
+.pair.padspec{grid-template-columns:minmax(0,1fr) minmax(0,2.2fr)}
+.foot{background:var(--navy);color:#fff;padding-top:clamp(52px,7vw,100px)}
+.foot .ecg{width:100%;height:auto;color:var(--mid)}
+.foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:30px}
+.foot .ty{width:min(100%,520px);color:#fff}
+.foot ul{list-style:none;margin:0;padding:0;font:700 17px/2 var(--disp)}
+.foot a{color:var(--light);text-underline-offset:4px}
+.foot a:hover{color:#fff}
+.lb{position:fixed;inset:0;z-index:50;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:64px 16px 20px;background:rgba(5,12,30,.93)}
+.lb.on{display:flex}
+.lb img{max-width:min(100%,1700px);max-height:calc(100% - 70px);width:auto;object-fit:contain;border-radius:6px}
+.lb p{max-width:72ch;margin:0;text-align:center;color:var(--light);font:600 14px/1.45 var(--disp)}
+.lb button{position:absolute;top:12px;right:14px;width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:var(--navy);font:700 24px/1 var(--disp);cursor:pointer}
+.lb button:focus-visible{outline:3px solid var(--mid);outline-offset:3px}
+@media(max-width:1000px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.grid,.grid.wide{grid-template-columns:minmax(0,1fr)}.sticky{position:static}.games{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.about .wrap{grid-template-columns:minmax(0,1fr)}.about img{max-width:340px}}
+@media(max-width:600px){.cards{grid-template-columns:minmax(0,1fr)}.divider .wrap{grid-template-columns:minmax(0,1fr)}.divider h2{order:-1;margin-bottom:8px}.divider .pix{width:64%}.quad{grid-template-columns:repeat(2,minmax(0,1fr))}.games{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.specs{grid-template-columns:6.4em minmax(0,1fr)}.foot ul{font-size:16px}.tiles{grid-template-columns:minmax(0,1fr)}.tile{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:4px 16px;align-items:center}.tile b{margin:0}}
+@media(max-width:520px){.dual{grid-template-columns:minmax(0,1fr)}.dual i{transform:rotate(90deg)}.pair,.pair.padspec{grid-template-columns:minmax(0,1fr)}.padspec figure{max-width:220px}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body id="top">
+
+<header class="cover">
+  <div class="meta">
+    <div><b>Info</b>MEng Molecular Bioengineering<br>Imperial College London</div>
+    <div><b>Email</b><a href="mailto:seanobi@icloud.com">seanobi@icloud.com</a></div>
+    <div><b>Online</b><a href="https://github.com/Sean-Obi" target="_blank" rel="noopener">github.com/Sean-Obi</a><br><a href="https://www.linkedin.com/in/sean-obi" target="_blank" rel="noopener">linkedin.com/in/sean-obi</a></div>
+  </div>
+  <img src="img/neurons.webp" width="2000" height="411" alt="Neurons, glowing blue against a dark background" class="banner">
+  <div class="stripes"></div>
+  <div class="name">
+    <h1>Sean Obi</h1>
+    <svg class="pix" viewBox="0 0 674 87.3" role="img" aria-label="Portfolio" focusable="false"><path d="M0 0h10.7v10.7h-10.7zM12.8 0h10.7v10.7h-10.7zM25.7 0h10.7v10.7h-10.7zM38.3 0h10.7v10.7h-10.7zM89.3 0h10.7v10.7h-10.7zM102 0h10.7v10.7h-10.7zM115 0h10.7v10.7h-10.7zM153 0h10.7v10.7h-10.7zM166 0h10.7v10.7h-10.7zM178.7 0h10.7v10.7h-10.7zM191.3 0h10.7v10.7h-10.7zM229.7 0h10.7v10.7h-10.7zM242.3 0h10.7v10.7h-10.7zM255.2 0h10.7v10.7h-10.7zM268 0h10.7v10.7h-10.7zM280.7 0h10.7v10.7h-10.7zM306.3 0h10.7v10.7h-10.7zM319 0h10.7v10.7h-10.7zM331.7 0h10.7v10.7h-10.7zM344.3 0h10.7v10.7h-10.7zM357.3 0h10.7v10.7h-10.7zM395.3 0h10.7v10.7h-10.7zM408.3 0h10.7v10.7h-10.7zM421 0h10.7v10.7h-10.7zM459.3 0h10.7v10.7h-10.7zM548.7 0h10.7v10.7h-10.7zM561.3 0h10.7v10.7h-10.7zM574 0h10.7v10.7h-10.7zM625 0h10.7v10.7h-10.7zM637.7 0h10.7v10.7h-10.7zM650.7 0h10.7v10.7h-10.7zM0 12.7h10.7v10.7h-10.7zM51 12.7h10.7v10.7h-10.7zM76.7 12.7h10.7v10.7h-10.7zM127.7 12.7h10.7v10.7h-10.7zM153 12.7h10.7v10.7h-10.7zM204 12.7h10.7v10.7h-10.7zM255.2 12.7h10.7v10.7h-10.7zM306.3 12.7h10.7v10.7h-10.7zM382.7 12.7h10.7v10.7h-10.7zM433.7 12.7h10.7v10.7h-10.7zM459.3 12.7h10.7v10.7h-10.7zM561.3 12.7h10.7v10.7h-10.7zM612.3 12.7h10.7v10.7h-10.7zM663.3 12.7h10.7v10.7h-10.7zM0 25.7h10.7v10.7h-10.7zM51 25.7h10.7v10.7h-10.7zM76.7 25.7h10.7v10.7h-10.7zM127.7 25.7h10.7v10.7h-10.7zM153 25.7h10.7v10.7h-10.7zM204 25.7h10.7v10.7h-10.7zM255.2 25.7h10.7v10.7h-10.7zM306.3 25.7h10.7v10.7h-10.7zM382.7 25.7h10.7v10.7h-10.7zM433.7 25.7h10.7v10.7h-10.7zM459.3 25.7h10.7v10.7h-10.7zM561.3 25.7h10.7v10.7h-10.7zM612.3 25.7h10.7v10.7h-10.7zM663.3 25.7h10.7v10.7h-10.7zM0 38.3h10.7v10.7h-10.7zM12.8 38.3h10.7v10.7h-10.7zM25.7 38.3h10.7v10.7h-10.7zM38.3 38.3h10.7v10.7h-10.7zM76.7 38.3h10.7v10.7h-10.7zM127.7 38.3h10.7v10.7h-10.7zM153 38.3h10.7v10.7h-10.7zM166 38.3h10.7v10.7h-10.7zM178.7 38.3h10.7v10.7h-10.7zM191.3 38.3h10.7v10.7h-10.7zM255.2 38.3h10.7v10.7h-10.7zM306.3 38.3h10.7v10.7h-10.7zM319 38.3h10.7v10.7h-10.7zM331.7 38.3h10.7v10.7h-10.7zM344.3 38.3h10.7v10.7h-10.7zM382.7 38.3h10.7v10.7h-10.7zM433.7 38.3h10.7v10.7h-10.7zM459.3 38.3h10.7v10.7h-10.7zM561.3 38.3h10.7v10.7h-10.7zM612.3 38.3h10.7v10.7h-10.7zM663.3 38.3h10.7v10.7h-10.7zM0 51h10.7v10.7h-10.7zM76.7 51h10.7v10.7h-10.7zM127.7 51h10.7v10.7h-10.7zM153 51h10.7v10.7h-10.7zM178.7 51h10.7v10.7h-10.7zM255.2 51h10.7v10.7h-10.7zM306.3 51h10.7v10.7h-10.7zM382.7 51h10.7v10.7h-10.7zM433.7 51h10.7v10.7h-10.7zM459.3 51h10.7v10.7h-10.7zM561.3 51h10.7v10.7h-10.7zM612.3 51h10.7v10.7h-10.7zM663.3 51h10.7v10.7h-10.7zM0 64h10.7v10.7h-10.7zM76.7 64h10.7v10.7h-10.7zM127.7 64h10.7v10.7h-10.7zM153 64h10.7v10.7h-10.7zM191.3 64h10.7v10.7h-10.7zM255.2 64h10.7v10.7h-10.7zM306.3 64h10.7v10.7h-10.7zM382.7 64h10.7v10.7h-10.7zM433.7 64h10.7v10.7h-10.7zM459.3 64h10.7v10.7h-10.7zM561.3 64h10.7v10.7h-10.7zM612.3 64h10.7v10.7h-10.7zM663.3 64h10.7v10.7h-10.7zM0 76.7h10.7v10.7h-10.7zM89.3 76.7h10.7v10.7h-10.7zM102 76.7h10.7v10.7h-10.7zM115 76.7h10.7v10.7h-10.7zM153 76.7h10.7v10.7h-10.7zM204 76.7h10.7v10.7h-10.7zM255.2 76.7h10.7v10.7h-10.7zM306.3 76.7h10.7v10.7h-10.7zM395.3 76.7h10.7v10.7h-10.7zM408.3 76.7h10.7v10.7h-10.7zM421 76.7h10.7v10.7h-10.7zM459.3 76.7h10.7v10.7h-10.7zM472 76.7h10.7v10.7h-10.7zM484.7 76.7h10.7v10.7h-10.7zM497.7 76.7h10.7v10.7h-10.7zM510.3 76.7h10.7v10.7h-10.7zM548.7 76.7h10.7v10.7h-10.7zM561.3 76.7h10.7v10.7h-10.7zM574 76.7h10.7v10.7h-10.7zM625 76.7h10.7v10.7h-10.7zM637.7 76.7h10.7v10.7h-10.7zM650.7 76.7h10.7v10.7h-10.7z"/></svg>
+  </div>
+</header>
+
+<nav class="nav" aria-label="Sections">
+  <div class="wrap">
+    <a class="home" href="#top">Sean Obi</a>
+    <a href="#about">About</a>
+    <a href="#hardware">Hardware</a>
+    <a href="#research">Research</a>
+    <a href="#software">Software and Games</a>
+    <a href="#current">Current projects</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<main>
+<section class="about band" id="about">
+  <div class="wrap">
+    <img src="img/portrait.webp" width="760" height="1223" alt="Portrait of Sean Obi">
+    <div>
+      <h2>Hi, I’m Sean.</h2>
+      <p>I am a fourth-year MEng Molecular Bioengineering student at Imperial College London. I’m often asked what bioengineers actually do in their everyday work – a common misconception is that we stand in wet labs all day and look at cells. Although that can be interesting for many reasons, the beauty of studying bioengineering is the sheer breadth the degree covers. Because of this, I, as an engineer, can never be put into a box. At this stage in my academic career, I have been able to shape my bioengineering degree into one that best complements my unique interests in electronics, and how that can contribute to the wider medical field. The following pages in this portfolio tell a story about the experience I’ve gained in hardware, software and firmware through some of the projects I am most proud of, and highlight the importance of being fearless in your field in order to drive unique and novel solutions to complex problems.</p>
+      <div class="rule"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="contents" aria-label="Contents">
+  <div class="wrap">
+    <div class="cards">
+      <div class="card c1"><svg class="pix" viewBox="0 0 425.7 227.7" aria-hidden="true" focusable="false"><path d="M33 0h29.3v29.7h-29.3zM66.2 0h29.3v29.7h-29.3zM99.2 0h29.3v29.7h-29.3zM264.2 0h29.3v29.7h-29.3zM0 33h29.3v29.7h-29.3zM132.2 33h29.3v29.7h-29.3zM231.2 33h29.3v29.7h-29.3zM264.2 33h29.3v29.7h-29.3zM0 66h29.3v29.7h-29.3zM99.2 66h29.3v29.7h-29.3zM132.2 66h29.3v29.7h-29.3zM264.2 66h29.3v29.7h-29.3zM0 99h29.3v29.7h-29.3zM66.2 99h29.3v29.7h-29.3zM132.2 99h29.3v29.7h-29.3zM264.2 99h29.3v29.7h-29.3zM0 132h29.3v29.7h-29.3zM33 132h29.3v29.7h-29.3zM132.2 132h29.3v29.7h-29.3zM264.2 132h29.3v29.7h-29.3zM0 165h29.3v29.7h-29.3zM132.2 165h29.3v29.7h-29.3zM264.2 165h29.3v29.7h-29.3zM33 198h29.3v29.7h-29.3zM66.2 198h29.3v29.7h-29.3zM99.2 198h29.3v29.7h-29.3zM231.2 198h29.3v29.7h-29.3zM264.2 198h29.3v29.7h-29.3zM297.2 198h29.3v29.7h-29.3zM396.3 198h29.3v29.7h-29.3z"/></svg><h3><a href="#hardware">Hardware</a></h3><ul>
+        <li><a href="#pulse-monitor">Arduino-Based Bluetooth Pulse Monitor v1</a></li>
+        <li><a href="#dispensing-machine">Automated Chemical Dispensing Machine</a></li>
+        <li><a href="#pacing-pads">External Cardiac Pacing Pads</a></li>
+        <li><a href="#fpga-monitor">FPGA Hospital Monitor v2</a></li></ul></div>
+      <div class="card c2"><svg class="pix" viewBox="0 0 425.7 227.7" aria-hidden="true" focusable="false"><path d="M33 0h29.3v29.7h-29.3zM66.2 0h29.3v29.7h-29.3zM99.2 0h29.3v29.7h-29.3zM231.2 0h29.3v29.7h-29.3zM264.2 0h29.3v29.7h-29.3zM297.2 0h29.3v29.7h-29.3zM0 33h29.3v29.7h-29.3zM132.2 33h29.3v29.7h-29.3zM198.2 33h29.3v29.7h-29.3zM330.3 33h29.3v29.7h-29.3zM0 66h29.3v29.7h-29.3zM99.2 66h29.3v29.7h-29.3zM132.2 66h29.3v29.7h-29.3zM330.3 66h29.3v29.7h-29.3zM0 99h29.3v29.7h-29.3zM66.2 99h29.3v29.7h-29.3zM132.2 99h29.3v29.7h-29.3zM297.2 99h29.3v29.7h-29.3zM0 132h29.3v29.7h-29.3zM33 132h29.3v29.7h-29.3zM132.2 132h29.3v29.7h-29.3zM264.2 132h29.3v29.7h-29.3zM0 165h29.3v29.7h-29.3zM132.2 165h29.3v29.7h-29.3zM231.2 165h29.3v29.7h-29.3zM33 198h29.3v29.7h-29.3zM66.2 198h29.3v29.7h-29.3zM99.2 198h29.3v29.7h-29.3zM198.2 198h29.3v29.7h-29.3zM231.2 198h29.3v29.7h-29.3zM264.2 198h29.3v29.7h-29.3zM297.2 198h29.3v29.7h-29.3zM330.3 198h29.3v29.7h-29.3zM396.3 198h29.3v29.7h-29.3z"/></svg><h3><a href="#research">Research</a></h3><ul>
+        <li><a href="#lungcancerkgpt">LungCancerKGPT</a></li>
+        <li><a href="#pmsims">Pmsims chatbot</a></li>
+        <li><a href="#brain-age">Deep Learning Brain Age Prediction for Early Detection of Atypical Neurodevelopment in Neonates</a></li></ul></div>
+      <div class="card c3"><svg class="pix" viewBox="0 0 425.7 227.7" aria-hidden="true" focusable="false"><path d="M33 0h29.3v29.7h-29.3zM66.2 0h29.3v29.7h-29.3zM99.2 0h29.3v29.7h-29.3zM198.2 0h29.3v29.7h-29.3zM231.2 0h29.3v29.7h-29.3zM264.2 0h29.3v29.7h-29.3zM297.2 0h29.3v29.7h-29.3zM0 33h29.3v29.7h-29.3zM132.2 33h29.3v29.7h-29.3zM330.3 33h29.3v29.7h-29.3zM0 66h29.3v29.7h-29.3zM99.2 66h29.3v29.7h-29.3zM132.2 66h29.3v29.7h-29.3zM330.3 66h29.3v29.7h-29.3zM0 99h29.3v29.7h-29.3zM66.2 99h29.3v29.7h-29.3zM132.2 99h29.3v29.7h-29.3zM231.2 99h29.3v29.7h-29.3zM264.2 99h29.3v29.7h-29.3zM297.2 99h29.3v29.7h-29.3zM0 132h29.3v29.7h-29.3zM33 132h29.3v29.7h-29.3zM132.2 132h29.3v29.7h-29.3zM330.3 132h29.3v29.7h-29.3zM0 165h29.3v29.7h-29.3zM132.2 165h29.3v29.7h-29.3zM330.3 165h29.3v29.7h-29.3zM33 198h29.3v29.7h-29.3zM66.2 198h29.3v29.7h-29.3zM99.2 198h29.3v29.7h-29.3zM198.2 198h29.3v29.7h-29.3zM231.2 198h29.3v29.7h-29.3zM264.2 198h29.3v29.7h-29.3zM297.2 198h29.3v29.7h-29.3zM396.3 198h29.3v29.7h-29.3z"/></svg><h3><a href="#software">Software and Games</a></h3><ul>
+        <li><a href="#gameboy">GameBoy Modifications</a></li>
+        <li><a href="#tic-tac-toe">Tic-Tac-Toe</a></li>
+        <li><a href="#snake">Snake</a></li>
+        <li><a href="#sudoku">Sudoku</a></li>
+        <li><a href="#flappy-bird">Flappy Bird</a></li>
+        <li><a href="#pac-man">Pac-Man</a></li></ul></div>
+      <div class="card c4"><svg class="pix" viewBox="0 0 425.7 227.7" aria-hidden="true" focusable="false"><path d="M33 0h29.3v29.7h-29.3zM66.2 0h29.3v29.7h-29.3zM99.2 0h29.3v29.7h-29.3zM297.2 0h29.3v29.7h-29.3zM0 33h29.3v29.7h-29.3zM132.2 33h29.3v29.7h-29.3zM264.2 33h29.3v29.7h-29.3zM297.2 33h29.3v29.7h-29.3zM0 66h29.3v29.7h-29.3zM99.2 66h29.3v29.7h-29.3zM132.2 66h29.3v29.7h-29.3zM231.2 66h29.3v29.7h-29.3zM297.2 66h29.3v29.7h-29.3zM0 99h29.3v29.7h-29.3zM66.2 99h29.3v29.7h-29.3zM132.2 99h29.3v29.7h-29.3zM198.2 99h29.3v29.7h-29.3zM297.2 99h29.3v29.7h-29.3zM0 132h29.3v29.7h-29.3zM33 132h29.3v29.7h-29.3zM132.2 132h29.3v29.7h-29.3zM198.2 132h29.3v29.7h-29.3zM231.2 132h29.3v29.7h-29.3zM264.2 132h29.3v29.7h-29.3zM297.2 132h29.3v29.7h-29.3zM330.3 132h29.3v29.7h-29.3zM0 165h29.3v29.7h-29.3zM132.2 165h29.3v29.7h-29.3zM297.2 165h29.3v29.7h-29.3zM33 198h29.3v29.7h-29.3zM66.2 198h29.3v29.7h-29.3zM99.2 198h29.3v29.7h-29.3zM297.2 198h29.3v29.7h-29.3zM396.3 198h29.3v29.7h-29.3z"/></svg><h3><a href="#current">Current projects</a></h3><ul>
+        <li><a href="#pinch-force">ESP32-Based Pinch Force Meter</a></li>
+        <li><a href="#rl-circuits">Reinforcement Learning for Circuit Design</a></li></ul></div>
+    </div>
+    <div class="cfoot">
+      <p>A mix of personal, university and research projects, grouped by the kind of work they involve.</p>
+      <svg class="pix" viewBox="0 0 457.3 67.2" role="img" aria-label="Contents" focusable="false"><path d="M9.8 0h8.7v8.7h-8.7zM19.5 0h8.7v8.7h-8.7zM29.3 0h8.7v8.7h-8.7zM68.3 0h8.7v8.7h-8.7zM78 0h8.7v8.7h-8.7zM87.8 0h8.7v8.7h-8.7zM117.2 0h8.7v8.7h-8.7zM156 0h8.7v8.7h-8.7zM175.7 0h8.7v8.7h-8.7zM185.3 0h8.7v8.7h-8.7zM195.2 0h8.7v8.7h-8.7zM205 0h8.7v8.7h-8.7zM214.7 0h8.7v8.7h-8.7zM234.2 0h8.7v8.7h-8.7zM244 0h8.7v8.7h-8.7zM253.7 0h8.7v8.7h-8.7zM263.3 0h8.7v8.7h-8.7zM273.2 0h8.7v8.7h-8.7zM292.7 0h8.7v8.7h-8.7zM331.7 0h8.7v8.7h-8.7zM351.2 0h8.7v8.7h-8.7zM361 0h8.7v8.7h-8.7zM370.7 0h8.7v8.7h-8.7zM380.3 0h8.7v8.7h-8.7zM390.3 0h8.7v8.7h-8.7zM419.5 0h8.7v8.7h-8.7zM429.3 0h8.7v8.7h-8.7zM439 0h8.7v8.7h-8.7zM448.7 0h8.7v8.7h-8.7zM0 9.8h8.7v8.7h-8.7zM39 9.8h8.7v8.7h-8.7zM58.7 9.8h8.7v8.7h-8.7zM97.7 9.8h8.7v8.7h-8.7zM117.2 9.8h8.7v8.7h-8.7zM126.8 9.8h8.7v8.7h-8.7zM156 9.8h8.7v8.7h-8.7zM195.2 9.8h8.7v8.7h-8.7zM234.2 9.8h8.7v8.7h-8.7zM292.7 9.8h8.7v8.7h-8.7zM302.3 9.8h8.7v8.7h-8.7zM331.7 9.8h8.7v8.7h-8.7zM370.7 9.8h8.7v8.7h-8.7zM409.7 9.8h8.7v8.7h-8.7zM0 19.5h8.7v8.7h-8.7zM58.7 19.5h8.7v8.7h-8.7zM97.7 19.5h8.7v8.7h-8.7zM117.2 19.5h8.7v8.7h-8.7zM136.7 19.5h8.7v8.7h-8.7zM156 19.5h8.7v8.7h-8.7zM195.2 19.5h8.7v8.7h-8.7zM234.2 19.5h8.7v8.7h-8.7zM292.7 19.5h8.7v8.7h-8.7zM312.3 19.5h8.7v8.7h-8.7zM331.7 19.5h8.7v8.7h-8.7zM370.7 19.5h8.7v8.7h-8.7zM409.7 19.5h8.7v8.7h-8.7zM0 29.2h8.7v8.7h-8.7zM58.7 29.2h8.7v8.7h-8.7zM97.7 29.2h8.7v8.7h-8.7zM117.2 29.2h8.7v8.7h-8.7zM146.3 29.2h8.7v8.7h-8.7zM156 29.2h8.7v8.7h-8.7zM195.2 29.2h8.7v8.7h-8.7zM234.2 29.2h8.7v8.7h-8.7zM244 29.2h8.7v8.7h-8.7zM253.7 29.2h8.7v8.7h-8.7zM263.3 29.2h8.7v8.7h-8.7zM292.7 29.2h8.7v8.7h-8.7zM322 29.2h8.7v8.7h-8.7zM331.7 29.2h8.7v8.7h-8.7zM370.7 29.2h8.7v8.7h-8.7zM419.5 29.2h8.7v8.7h-8.7zM429.3 29.2h8.7v8.7h-8.7zM439 29.2h8.7v8.7h-8.7zM0 39h8.7v8.7h-8.7zM58.7 39h8.7v8.7h-8.7zM97.7 39h8.7v8.7h-8.7zM117.2 39h8.7v8.7h-8.7zM156 39h8.7v8.7h-8.7zM195.2 39h8.7v8.7h-8.7zM234.2 39h8.7v8.7h-8.7zM292.7 39h8.7v8.7h-8.7zM331.7 39h8.7v8.7h-8.7zM370.7 39h8.7v8.7h-8.7zM448.7 39h8.7v8.7h-8.7zM0 48.8h8.7v8.7h-8.7zM39 48.8h8.7v8.7h-8.7zM58.7 48.8h8.7v8.7h-8.7zM97.7 48.8h8.7v8.7h-8.7zM117.2 48.8h8.7v8.7h-8.7zM156 48.8h8.7v8.7h-8.7zM195.2 48.8h8.7v8.7h-8.7zM234.2 48.8h8.7v8.7h-8.7zM292.7 48.8h8.7v8.7h-8.7zM331.7 48.8h8.7v8.7h-8.7zM370.7 48.8h8.7v8.7h-8.7zM448.7 48.8h8.7v8.7h-8.7zM9.8 58.5h8.7v8.7h-8.7zM19.5 58.5h8.7v8.7h-8.7zM29.3 58.5h8.7v8.7h-8.7zM68.3 58.5h8.7v8.7h-8.7zM78 58.5h8.7v8.7h-8.7zM87.8 58.5h8.7v8.7h-8.7zM117.2 58.5h8.7v8.7h-8.7zM156 58.5h8.7v8.7h-8.7zM195.2 58.5h8.7v8.7h-8.7zM234.2 58.5h8.7v8.7h-8.7zM244 58.5h8.7v8.7h-8.7zM253.7 58.5h8.7v8.7h-8.7zM263.3 58.5h8.7v8.7h-8.7zM273.2 58.5h8.7v8.7h-8.7zM292.7 58.5h8.7v8.7h-8.7zM331.7 58.5h8.7v8.7h-8.7zM370.7 58.5h8.7v8.7h-8.7zM409.7 58.5h8.7v8.7h-8.7zM419.5 58.5h8.7v8.7h-8.7zM429.3 58.5h8.7v8.7h-8.7zM439 58.5h8.7v8.7h-8.7z"/></svg>
+    </div>
+  </div>
+</section>
+
+<section id="hardware">
+<div class="divider d1 band"><div class="wrap"><svg class="pix" viewBox="0 0 425.7 227.7" aria-hidden="true" focusable="false"><path d="M33 0h29.3v29.7h-29.3zM66.2 0h29.3v29.7h-29.3zM99.2 0h29.3v29.7h-29.3zM264.2 0h29.3v29.7h-29.3zM0 33h29.3v29.7h-29.3zM132.2 33h29.3v29.7h-29.3zM231.2 33h29.3v29.7h-29.3zM264.2 33h29.3v29.7h-29.3zM0 66h29.3v29.7h-29.3zM99.2 66h29.3v29.7h-29.3zM132.2 66h29.3v29.7h-29.3zM264.2 66h29.3v29.7h-29.3zM0 99h29.3v29.7h-29.3zM66.2 99h29.3v29.7h-29.3zM132.2 99h29.3v29.7h-29.3zM264.2 99h29.3v29.7h-29.3zM0 132h29.3v29.7h-29.3zM33 132h29.3v29.7h-29.3zM132.2 132h29.3v29.7h-29.3zM264.2 132h29.3v29.7h-29.3zM0 165h29.3v29.7h-29.3zM132.2 165h29.3v29.7h-29.3zM264.2 165h29.3v29.7h-29.3zM33 198h29.3v29.7h-29.3zM66.2 198h29.3v29.7h-29.3zM99.2 198h29.3v29.7h-29.3zM231.2 198h29.3v29.7h-29.3zM264.2 198h29.3v29.7h-29.3zM297.2 198h29.3v29.7h-29.3zM396.3 198h29.3v29.7h-29.3z"/></svg><h2>Hardware</h2></div></div>
+
+<article class="proj band" id="pulse-monitor">
+  <div class="wrap grid">
+    <div>
+      <p class="eyebrow"><span>Personal project</span><span>Oct 2024 – Dec 2024</span></p>
+      <h3>Arduino-Based Bluetooth Pulse Monitor v1</h3>
+      <p>This was one of my first hardware builds that used real-world signals. This heart rate monitor operates using photoplethysmography – the pulse sensor shines light into the fingertip and measures how much comes back as blood volume changes with each beat.</p>
+      <p>I wrote C++ firmware that integrates the sensor, a 16×2 LCD and an HC-05 Bluetooth module over UART, streaming raw and filtered BPM to a phone and the serial plotter. I designed a two-stage filter, an exponentially weighted moving average followed by a low-pass filter to remove background noise and tuned the beat-detection threshold.</p>
+      <dl class="specs">
+        <dt>Hardware</dt><dd>Arduino Uno, PulseSensor, 16×2 LCD, HC-05 Bluetooth</dd>
+        <dt>Firmware</dt><dd>C++: PulseSensorPlayground, LiquidCrystal, SoftwareSerial</dd>
+        <dt>Next</dt><dd>Rebuilt as v2 on an FPGA, switching from PPG to ECG</dd>
+      </dl>
+      <a class="repo" href="https://github.com/Sean-Obi/Arduino-Bluetooth-Pulse-Monitor-" target="_blank" rel="noopener">github.com/Sean-Obi/Arduino-Bluetooth-Pulse-Monitor-</a>
+    </div>
+    <div class="media">
+      <figure><button class="zoom" type="button" aria-label="Enlarge: Circuit diagram of the pulse sensor, LCD and HC-05 module wired to an Arduino Uno"><img src="img/v1-wiring.webp" width="1254" height="708" alt="Circuit diagram of the pulse sensor, LCD and HC-05 module wired to an Arduino Uno" loading="lazy" decoding="async"></button><figcaption>Wiring: pulse sensor to A0, LCD on a parallel interface, HC-05 on software serial port</figcaption></figure>
+      <div class="flow" role="img" aria-label="Signal chain from PPG sensor to LCD, Bluetooth and serial plotter"><span>PPG sensor</span><i>→</i><span>Beat detection, threshold 250</span><i>→</i><span>Weighted moving average, last 20 beats</span><i>→</i><span>Low-pass filter, 0.8 / 0.2</span><i>→</i><span>LCD, Bluetooth and serial plotter</span></div>
+      <figure><button class="zoom" type="button" aria-label="Enlarge: Two-stage smoothing: a weighted average of the last 20 beats, then a low-pass blend with the last output"><img src="img/v1-smoothing.webp" width="1251" height="414" alt="Two-stage smoothing: a weighted average of the last 20 beats, then a low-pass blend with the last output" loading="lazy" decoding="async"></button></figure>
+    </div>
+  </div>
+  <div class="wrap grid part">
+    <div>
+      <h4>Validating against a reference</h4>
+      <p>Through this project, I learnt the importance of comparing your results to known measurements in order to confirm the quality of a new device.</p>
+      <p>A reading that looks plausible may not be the same as a correct one, so in order to trust the new sensor, I compared it against a reference device – my Apple Watch.</p>
+      <p>I recorded my BPM in 5-second intervals over a minute from the LCD, my phone (over Bluetooth), and my Apple Watch. Results showed that the prototype tracked the watch BPM closely, never more than 0.5 BPM apart. Although not captured in the graph, the phone recordings had a short delay due to Bluetooth latency.</p>
+      <p>Statistical tests were then carried out on the data recorded: with a p-value of 0.85 and a 95% limit of agreement, there was insufficient evidence to suggest there was any statistical difference between the readings from the sensor and the Apple Watch.</p>
+      <p>Due to the small sample size, further testing could be done in the future, but ultimately it was so interesting to see my first biosignal project come together. Working on this made me all the more eager to pursue more projects in hardware.</p>
+    </div>
+    <div class="media">
+      <div class="quad">
+        <figure><button class="zoom" type="button" aria-label="Enlarge: The prototype on a breadboard with the finger sensor on"><img src="img/v1-prototype.webp" width="303" height="405" alt="The prototype on a breadboard with the finger sensor on" loading="lazy" decoding="async"></button><figcaption>The prototype, finger sensor on</figcaption></figure>
+        <figure><button class="zoom" type="button" aria-label="Enlarge: The LCD showing 103.8 BPM"><img src="img/v1-lcd.webp" width="303" height="405" alt="The LCD showing 103.8 BPM" loading="lazy" decoding="async"></button><figcaption>LCD: 103.8 BPM</figcaption></figure>
+        <figure><button class="zoom" type="button" aria-label="Enlarge: Apple Watch showing 104 BPM"><img src="img/v1-watch.webp" width="300" height="405" alt="Apple Watch showing 104 BPM" loading="lazy" decoding="async"></button><figcaption>Apple Watch reference: 104 BPM</figcaption></figure>
+        <figure><button class="zoom" type="button" aria-label="Enlarge: Phone app showing the Bluetooth stream of readings"><img src="img/v1-phone.webp" width="300" height="405" alt="Phone app showing the Bluetooth stream of readings" loading="lazy" decoding="async"></button><figcaption>Bluetooth stream on the phone</figcaption></figure>
+      </div>
+      <figure><button class="zoom" type="button" aria-label="Enlarge: Line chart: prototype against the Apple Watch, one reading every 5 seconds over 60 seconds, all between 103 and 105 BPM"><img src="img/v1-chart.webp" width="1257" height="603" alt="Line chart: prototype against the Apple Watch, one reading every 5 seconds over 60 seconds, all between 103 and 105 BPM" loading="lazy" decoding="async"></button></figure>
+      <div class="tiles">
+        <div class="tile t1"><b>−0.02 BPM</b>mean difference, prototype − watch</div>
+        <div class="tile t2"><b>−0.57 to +0.54</b>95% limits of agreement (BPM)</div>
+        <div class="tile t3"><b>p = 0.85</b>paired t-test, n=13: no systematic offset</div>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="proj band" id="dispensing-machine">
+  <div class="wrap grid">
+    <div>
+      <p class="eyebrow"><span>Year 2 group project (AccessiLab), Imperial College London</span><span>Oct 2024 – Jun 2025, supervised by Dr Ian Radcliffe</span></p>
+      <h3>Automated Chemical Dispensing Machine</h3>
+      <p>Bioengineers are committed to human-centred design and how we can make spaces more accessible for the vast majority of people. Engineers and scientists with impaired or compromised mobility find it increasingly difficult to navigate laboratory spaces, so a group of Imperial bioengineers and I spent the year building a benchtop, liquid-handling robot that lets disabled researchers pipette chemicals independently.</p>
+      <p>This project was especially important to me because it had an indelible impact on the wider community of disabled students at Imperial.</p>
+      <p>We repurposed the three-axis gantry from a 3D printer and replaced its stock motion electronics to move an actuator-driven micropipette over the labware using an Arduino and C++ firmware to program the movements. We used a touchscreen interface to input the desired liquid volume.</p>
+      <p>As the leader of the electronics sub-team, I designed the custom control PCB and calibrated all three axes by linear regression, as well as coordinated testing with users with impaired mobility to confirm the success of the product.</p>
+      <a class="repo" href="https://github.com/Sean-Obi/automated-micropipetting-system" target="_blank" rel="noopener">github.com/Sean-Obi/automated-micropipetting-system</a>
+    </div>
+    <div class="media">
+      <div class="pair">
+        <figure><button class="zoom" type="button" aria-label="Enlarge: The liquid-handling robot: a 3D printer gantry carrying a micropipette over labware, with a touchscreen"><img src="img/disp-prototype.webp" width="573" height="807" alt="The liquid-handling robot: a 3D printer gantry carrying a micropipette over labware, with a touchscreen" loading="lazy" decoding="async"></button><figcaption>The working prototype, with the touchscreen set to 100 µL</figcaption></figure>
+        <figure><button class="zoom" type="button" aria-label="Enlarge: Labelled components of the system above four touchscreen steps"><img src="img/disp-system.webp" width="672" height="804" alt="Labelled components of the system above four touchscreen steps" loading="lazy" decoding="async"></button><figcaption>Top: the system’s components. Bottom: the touchscreen workflow, from source to wells to volume.</figcaption></figure>
+      </div>
+      <div class="tiles">
+        <div class="tile t1"><b>£484</b>material cost, against £35,000+ for commercial liquid handlers</div>
+        <div class="tile t2"><b>±1%</b>volume accuracy of the calibrated pipette</div>
+        <div class="tile t3"><b>90%</b>of 20 users rated its lab fit 4–5 out of 5</div>
+      </div>
+    </div>
+  </div>
+  <div class="wrap grid part">
+    <div>
+      <h4>Electronics and Firmware</h4>
+      <p>I designed a two-layer PCB carrying the three stepper drivers and their corresponding motors with power inputs. This was all connected to an Arduino Mega with three LM2596 buck converters that split the supply into a 12 V actuator rail, a 5 V logic rail and the motor voltage.</p>
+      <p>I also co-wrote the C++ firmware to ensure that each axis is homed against its end-stop to prevent any damage to the gantry. It also works to decode the touchscreen inputs to move the pipette in X and Y directions. Z always retracts to a safe height before any travel and descending into where beakers have been marked.</p>
+      <figure style="margin-top:34px"><p class="figtitle">Axis calibration by linear regression: steps against distance is linear on every axis</p><button class="zoom" type="button" aria-label="Enlarge: Two calibration plots of steps against measured distance, each a straight line"><img src="img/disp-calibration.webp" width="909" height="285" alt="Two calibration plots of steps against measured distance, each a straight line" loading="lazy" decoding="async"></button><figcaption>X ≈ 0.199 mm/step, Y ≈ 0.205 mm/step, Z 0.04 mm/step</figcaption></figure>
+    </div>
+    <div class="media">
+      <figure><button class="zoom" type="button" aria-label="Enlarge: Rendered green two-layer PCB labelled Micropipetting Interface Board"><img src="img/disp-pcb.webp" width="1125" height="690" alt="Rendered green two-layer PCB labelled Micropipetting Interface Board" loading="lazy" decoding="async"></button><figcaption>The interface PCB rendered from its KiCad layers as it would be manufactured.</figcaption></figure>
+      <figure><button class="zoom" type="button" aria-label="Enlarge: System schematic: Elegoo Mega 2560 with stepper driver, buck converters, power supplies, number panel and buzzer"><img src="img/disp-schematic.webp" width="1122" height="582" alt="System schematic: Elegoo Mega 2560 with stepper driver, buck converters, power supplies, number panel and buzzer" loading="lazy" decoding="async"></button><figcaption>Original system schematic from the project report</figcaption></figure>
+    </div>
+  </div>
+</article>
+
+<article class="proj" id="pacing-pads">
+  <div class="band dark">
+    <div class="wrap grid">
+      <div>
+        <p class="eyebrow"><span>Year 3 group project, Imperial College London</span><span>Oct 2025 – Jun 2026, supervised by Dr Nick Linton</span></p>
+        <h3>External cardiac pacing pads to minimise patient pain and discomfort</h3>
+        <p>When a patient’s heartbeat is dangerously low, clinicians can use electrode pads to pace it from outside the body, sending electrical impulses through two large adhesive pads on the chest. In a lot of cases, these pads are on the patient’s chest for hours before a permanent pacemaker can be fitted. These transcutaneous pacing pads concentrate current at the edges and run the risk of burns to the skin at their periphery.</p>
+        <p>As head of the computational modelling and electronics teams, I built a 2D finite-element thorax model using the MATLAB PDE Toolbox to quantify this edge effect, and designed a perforated, concentric-ring electrode. The new pad design created impedance gradients that pushed current away from the pad edges. I then used NSGA-II optimisation algorithms to tune the pad geometry across 2,400 design configurations to find the optimal design.</p>
+        <figure class="body-fig"><button class="zoom" type="button" aria-label="Enlarge: Outline of a torso from the front and back: perforated front pad on the chest, 14 cm back pad"><img src="img/pace-body.webp" width="735" height="468" alt="Outline of a torso from the front and back: perforated front pad on the chest, 14 cm back pad" loading="lazy" decoding="async"></button></figure>
+      </div>
+      <div class="media">
+        <figure><button class="zoom" type="button" aria-label="Enlarge: Exploded view of the pad’s nine layers beside a top view of the perforated ring pattern"><img src="img/pace-layers.webp" width="1400" height="607" alt="Exploded view of the pad’s nine layers beside a top view of the perforated ring pattern" loading="lazy" decoding="async"></button><figcaption>The pad: 1,500 holes of 0.4 mm in eight concentric rings around a solid 60 mm core, on Ag/AgCl-coated Mylar, in a nine-layer stack.</figcaption></figure>
+        <div class="pair padspec">
+          <figure><button class="zoom" type="button" aria-label="Enlarge: The finished pacing pad prototype"><img src="img/pace-pad.webp" width="390" height="426" alt="The finished pacing pad prototype" loading="lazy" decoding="async"></button></figure>
+          <div>
+            <dl class="specs" style="margin-top:0">
+              <dt>Tools</dt><dd>MATLAB PDE Toolbox, NSGA-II, Fusion 360, CO₂ laser cutter</dd>
+              <dt>Built</dt><dd>Perforated Mylar layer, laser-cut</dd>
+              <dt>Pitched</dt><dd>To 100+ clinicians, engineers and professors, as a clinical case for reducing pacing burns</dd>
+            </dl>
+            <a class="repo" href="https://github.com/Sean-Obi/external-pacing-pads" target="_blank" rel="noopener">github.com/Sean-Obi/external-pacing-pads</a>
+          </div>
+        </div>
+        <div class="tiles">
+          <div class="tile t1"><b>~2,400</b>designs evaluated by NSGA-II</div>
+          <div class="tile t2"><b>−9.0%</b>current non-uniformity K, best simulated design</div>
+          <div class="tile t3"><b>1,500</b>0.4 mm holes laser-cut into Mylar</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="band">
+    <div class="wrap grid">
+      <div>
+        <h4>Simulation and Optimisation</h4>
+        <p>I used the MATLAB PDE Toolbox to model current distribution across the tissue in a 2D sagittal slice of the thorax, with the heart as a separate internal region. A ratio of maximum to minimum current density (K = Jmax/Jmin) was taken to be the current non-uniformity, where K = 1 means perfectly even current distribution across the tissue.</p>
+        <p>The new pad has perforated edges, and the holes act as insulating regions that current must flow around. NSGA-II searched about 2,400 hole layouts, trading K against peak current density. The Pareto front favoured larger holes, so for manufacture we used a 1,500-hole layout of 0.4 mm holes. It was then manufactured and tested on hydrogel phantoms before being pitched to clinicians.</p>
+        <div class="tiles" style="margin-top:30px">
+          <div class="tile t1"><b>−9.0%</b>K, best-uniformity design</div>
+          <div class="tile t2"><b>−6.3%</b>K at the knee, peak |J| unchanged</div>
+          <div class="tile t3"><b>−2.3%</b>K, buildable 0.4 mm ring design</div>
+        </div>
+      </div>
+      <div class="media">
+        <div class="pair">
+          <figure><button class="zoom" type="button" aria-label="Enlarge: Two heat maps of current density beneath the electrode, original and prototype"><img src="img/pace-density.webp" width="750" height="624" alt="Two heat maps of current density beneath the electrode, original and prototype" loading="lazy" decoding="async"></button><figcaption>Simulated current density magnitude |J| in tissue beneath the front electrode for (left) a standard electrode and (right) the perforated prototype design with reduced current density at the edges.</figcaption></figure>
+          <figure><button class="zoom" type="button" aria-label="Enlarge: Six scatter plots of parameter sensitivity across all evaluated designs"><img src="img/pace-sensitivity.webp" width="606" height="669" alt="Six scatter plots of parameter sensitivity across all evaluated designs" loading="lazy" decoding="async"></button><figcaption>Parameter sensitivity across all 2,400 designs. Grey dots: all valid evaluations; black dots: Pareto-optimal solutions</figcaption></figure>
+        </div>
+        <figure><button class="zoom" type="button" aria-label="Enlarge: NSGA-II objective space and decision space plots with the Pareto front marked"><img src="img/pace-nsga.webp" width="1095" height="690" alt="NSGA-II objective space and decision space plots with the Pareto front marked" loading="lazy" decoding="async"></button><figcaption>NSGA-II: every evaluated design, with the Pareto front between uniformity and peak current density.</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="proj band" id="fpga-monitor">
+  <div class="wrap grid">
+    <div>
+      <p class="eyebrow"><span>Personal project</span><span>Aug 2026 – Oct 2026</span></p>
+      <h3>FPGA Hospital Monitor v2</h3>
+      <p>After teaching myself Verilog, I decided to revisit my Bluetooth Pulse Monitor and make the next version of it using an FPGA. I rebuilt it as a 3-channel patient monitor, measuring heart rate with ECG, blood oxygen (SpO₂) and skin temperature. The digital design was written using Verilog: from the ADC control and an I²C bus master to filtering, beat detection, fixed-point oximetry, temperature conversion and the serial link. All of the readings from the FPGA are sent to the Python display on the right via the serial link. In the future, I hope to incorporate my analogue circuit design into my work so I can design the whole signal chain myself instead of relying on off-the-shelf sensor modules.</p>
+      <dl class="specs">
+        <dt>Sensors</dt><dd>AD8232 ECG, MAX30102 pulse oximeter, TMP36 with an op-amp buffer</dd>
+        <dt>FPGA</dt><dd>Digilent Cmod A7-35T, Verilog RTL, Vivado</dd>
+        <dt>Tested</dt><dd>19 Icarus Verilog testbenches; PhysioNet MIT-BIH playback</dd>
+        <dt>Version 1</dt><dd>Arduino Bluetooth pulse monitor, 2024</dd>
+      </dl>
+      <a class="repo" href="https://github.com/Sean-Obi/FPGA-Hospital-Monitor" target="_blank" rel="noopener">github.com/Sean-Obi/FPGA-Hospital-Monitor</a>
+    </div>
+    <div class="media">
+      <figure><button class="zoom" type="button" aria-label="Enlarge: Python display of the ECG trace with heart rate 72 BPM, SpO₂ 98% and skin temperature 34.5 °C"><img src="img/fpga-display.webp" width="1257" height="666" alt="Python display of the ECG trace with heart rate 72 BPM, SpO₂ 98% and skin temperature 34.5 °C" loading="lazy" decoding="async"></button><figcaption>Python display: ECG trace with heart rate, SpO₂ and skin temperature, all computed on the FPGA.</figcaption></figure>
+      <figure><button class="zoom" type="button" aria-label="Enlarge: Block diagram: AD8232 ECG, MAX30102 SpO₂ and TMP36 into the FPGA’s XADC and I²C blocks, then telemetry over UART at 115,200 baud to the Python display"><img src="img/fpga-chain.webp" width="1257" height="663" alt="Block diagram: AD8232 ECG, MAX30102 SpO₂ and TMP36 into the FPGA’s XADC and I²C blocks, then telemetry over UART at 115,200 baud to the Python display" loading="lazy" decoding="async"></button></figure>
+    </div>
+  </div>
+  <div class="wrap grid part">
+    <div class="vitals">
+      <h4>Calculating the vitals and designing the PCB</h4>
+      <p>The FPGA itself has no built-in way to handle floating points (decimals) so every measurement is calculated with integers, adding and simple shifts which turn directly into the digital circuitry. Moving on from the breadboard, I designed a PCB in KiCad for the sensors, along with other components and the FPGA.</p>
+      <h5>Heart rate</h5>
+      <p>Count the samples between two beats. At 500 samples a second, a minute is 30,000 samples.<br>BPM = 30,000 ÷ samples between beats (400 → 75 BPM)</p>
+      <h5>Skin temperature</h5>
+      <p>The TMP36 gives 500 mV at 0 °C, plus 10 mV per degree. Average 256 readings, convert to millivolts, then subtract the offset.<br>Temperature (tenths of °C) = mV − 500 (845 → 34.5 °C)</p>
+      <h5>SpO₂ (ratio of ratios)</h5>
+      <p>Oxygenated blood absorbs more infrared than red light, so compare how much each colour pulses against its steady level to compute SpO₂.</p>
+    </div>
+    <div class="media">
+      <figure><button class="zoom" type="button" aria-label="Enlarge: KiCad schematic of the sensor shield for the Cmod A7"><img src="img/fpga-schematic.webp" width="1227" height="828" alt="KiCad schematic of the sensor shield for the Cmod A7" loading="lazy" decoding="async"></button><figcaption>KiCad schematic: the shield only powers and connects the sensors.</figcaption></figure>
+      <div class="pair">
+        <figure><button class="zoom" type="button" aria-label="Enlarge: Green PCB layout of the FPGA hospital monitor shield, rev 1"><img src="img/fpga-pcb.webp" width="621" height="585" alt="Green PCB layout of the FPGA hospital monitor shield, rev 1" loading="lazy" decoding="async"></button></figure>
+        <div class="shield">
+          <h5>Shield rev 1</h5>
+          <p>The Cmod A7 plugs in on the right; the three sensor modules plug in on the left.</p>
+          <ul><li>Two-layer, 80 × 75 mm</li><li>Through-hole, so it can be soldered by hand</li></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</article>
+</section>
+
+<section id="research">
+<div class="divider d2 band"><div class="wrap"><svg class="pix" viewBox="0 0 425.7 227.7" aria-hidden="true" focusable="false"><path d="M33 0h29.3v29.7h-29.3zM66.2 0h29.3v29.7h-29.3zM99.2 0h29.3v29.7h-29.3zM231.2 0h29.3v29.7h-29.3zM264.2 0h29.3v29.7h-29.3zM297.2 0h29.3v29.7h-29.3zM0 33h29.3v29.7h-29.3zM132.2 33h29.3v29.7h-29.3zM198.2 33h29.3v29.7h-29.3zM330.3 33h29.3v29.7h-29.3zM0 66h29.3v29.7h-29.3zM99.2 66h29.3v29.7h-29.3zM132.2 66h29.3v29.7h-29.3zM330.3 66h29.3v29.7h-29.3zM0 99h29.3v29.7h-29.3zM66.2 99h29.3v29.7h-29.3zM132.2 99h29.3v29.7h-29.3zM297.2 99h29.3v29.7h-29.3zM0 132h29.3v29.7h-29.3zM33 132h29.3v29.7h-29.3zM132.2 132h29.3v29.7h-29.3zM264.2 132h29.3v29.7h-29.3zM0 165h29.3v29.7h-29.3zM132.2 165h29.3v29.7h-29.3zM231.2 165h29.3v29.7h-29.3zM33 198h29.3v29.7h-29.3zM66.2 198h29.3v29.7h-29.3zM99.2 198h29.3v29.7h-29.3zM198.2 198h29.3v29.7h-29.3zM231.2 198h29.3v29.7h-29.3zM264.2 198h29.3v29.7h-29.3zM297.2 198h29.3v29.7h-29.3zM330.3 198h29.3v29.7h-29.3zM396.3 198h29.3v29.7h-29.3z"/></svg><h2>Research</h2></div></div>
+
+<article class="proj band" id="lungcancerkgpt">
+  <div class="wrap grid">
+    <div>
+      <p class="eyebrow">Data Science and AI Researcher, Imperial College London, Multimodal AI in Oncology, Oct 2025 – Present</p>
+      <h3>Multimodal Models for Clinical Hypothesis Generation in Oncology: LungCancerKGPT</h3>
+      <p>Clinicians find it hard to trust LLMs because they hallucinate and rarely cite sources, which makes them unreliable. LungCancerKGPT aims to solve this problem by using knowledge graphs (KGs) to answer lung cancer-related questions.</p>
+      <p>A KG is a structured network of entities (in this case, genes, diseases and chemicals) that connects data points through defined relationships. The system extracts these entities from PubMed articles using an API scraper so every LLM response is backed by real evidence. Each paper cited is given a relevance score to show how much it contributed to the LLM’s response to a specific query.</p>
+      <p>LungCancerKGPT is an extension to PharmKGPT (a PhD-level project) that uses a KG Retrieval-Augmented Generation (RAG) framework, initially built for diagnosing delirium and Alzheimer’s in patients. This was one of the first major software projects I did that made me realise how big a role AI can play in healthcare.</p>
+      <dl class="specs">
+        <dt>My part</dt><dd>PubMed and PubTator3 API scraper, recency-first search logic</dd>
+        <dt>Stack</dt><dd>Python, E-utilities, PubTator3, itext2kg, LlamaIndex, Ollama, BGE reranker, Gradio</dd>
+        <dt>Ongoing work</dt><dd>BiomedCLIP classifier on histopathology images and reports for survival prediction</dd>
+      </dl>
+      <a class="repo" href="https://github.com/Sean-Obi/pharmkgpt" target="_blank" rel="noopener">github.com/Sean-Obi/pharmkgpt</a>
+    </div>
+    <div class="media sticky">
+      <figure><button class="zoom" type="button" aria-label="Enlarge: The LungCancerKGPT interface: chat answer in the centre, knowledge graph and sample research articles on the right"><img src="img/kg-interface.webp" width="1260" height="765" alt="The LungCancerKGPT interface: chat answer in the centre, knowledge graph and sample research articles on the right" loading="lazy" decoding="async"></button><figcaption>The interface answers “How does cigarette smoking affect inflammatory cytokine levels and endothelial dysfunction, and what is the relationship to lung cancer risk?”, with the knowledge subgraph and supporting papers alongside.</figcaption></figure>
+      <div class="pair">
+        <figure><button class="zoom" type="button" aria-label="Enlarge: Knowledge subgraph of connected disease and chemical nodes"><img src="img/kg-subgraph.webp" width="603" height="336" alt="Knowledge subgraph of connected disease and chemical nodes" loading="lazy" decoding="async"></button><figcaption>The subgraph retrieved for that question</figcaption></figure>
+        <div class="tiles one">
+          <div class="tile t1"><b>100</b>PubMed abstracts scraped and annotated</div>
+          <div class="tile t2"><b>1,203</b>biomedical entities tagged by PubTator3</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="wrap grid part">
+    <div>
+      <h4>From PubMed to machine-readable knowledge</h4>
+      <p>Scientific papers are written for people, not machines. Instead of using a web scraper, I built an API scraper using the National Center for Biotechnology Information’s (NCBI’s) official APIs. The E-utilities API searches PubMed articles and fetches relevant titles and abstracts. The PubTator3 API then annotates each article’s genes, diseases, chemicals, species and cell lines. By making the code modular (as seen on the right) it became much easier to debug and extend.</p>
+      <p>PubTator3 annotates new papers weeks to months after publication, so I built a search handler that tests a batch of 20 recent articles and, if more than 80% lack annotations, it falls back to earlier research. It keeps searching in batches until a target count of valid papers is achieved in order to maximise the accuracy of the LLM responses.</p>
+      <div class="hbars">
+        <p class="figtitle">Entities extracted from 100 articles: 1,203 in total</p>
+        <div class="row"><span>Species</span><div class="track"><div class="fill" style="width:100.0%"></div></div><span class="v">401</span></div><div class="row"><span>Disease</span><div class="track"><div class="fill" style="width:77.3%"></div></div><span class="v">310</span></div><div class="row"><span>Chemical</span><div class="track"><div class="fill" style="width:65.3%"></div></div><span class="v">262</span></div><div class="row"><span>Gene</span><div class="track"><div class="fill" style="width:55.9%"></div></div><span class="v">224</span></div><div class="row"><span>Cell line</span><div class="track"><div class="fill" style="width:1.2%"></div></div><span class="v">5</span></div><div class="row"><span>Chromosome</span><div class="track"><div class="fill" style="width:0.2%"></div></div><span class="v">1</span></div>
+      </div>
+    </div>
+    <div class="media">
+      <figure><button class="zoom" type="button" aria-label="Enlarge: Module diagram: main.py runs simplified or default mode through search_handler.py, pubmed_fetcher.py with the E-utilities API and pubtator_entities.py with the PubTator3 API, writing one .txt file per article"><img src="img/kg-modules.webp" width="1260" height="837" alt="Module diagram: main.py runs simplified or default mode through search_handler.py, pubmed_fetcher.py with the E-utilities API and pubtator_entities.py with the PubTator3 API, writing one .txt file per article" loading="lazy" decoding="async"></button></figure>
+      <figure><button class="zoom" type="button" aria-label="Enlarge: Terminal output of a generated file listing the title, abstract and tagged entities"><img src="img/kg-file.webp" width="1257" height="447" alt="Terminal output of a generated file listing the title, abstract and tagged entities" loading="lazy" decoding="async"></button><figcaption>A generated file (PMID 38628280): title, abstract, then one line per entity with its start and end index, type and ID.</figcaption></figure>
+    </div>
+  </div>
+</article>
+
+<article class="proj band" id="pmsims">
+  <div class="wrap grid">
+    <div>
+      <p class="eyebrow"><span>Health and Data Research Intern, King’s College London</span><span>Biostatistics &amp; Health Informatics, Jul 2026 – Present</span></p>
+      <h3>Pmsims: Guardrails for a Statistical Chatbot</h3>
+      <p>After starting my work at Imperial as an AI researcher for clinical hypothesis generation in oncology, I was eager to learn more about prediction models from another angle. I was given the opportunity to work as a Health and Data Research intern at King’s College London, where I learnt the importance of statistics in the prediction models researchers use to diagnose patients.</p>
+      <p>Good sample size tools for prediction models exist, but few researchers know how to use them. Over the course of my internship, I worked on chat.pmsims.com – an LLM in front of the pmsims package that uses statistical tools to calculate researchers’ sample sizes to build accurate disease prediction models.</p>
+      <p>Because an LLM must never be allowed to improvise a number, I built a deterministic layer of guardrails around it so every user input/query is classified into fixed verdict types. The LLM’s lookup arguments are then checked against what the user actually typed, and every answer is verified against a cache of known solutions.</p>
+      <p>This work strengthened my skills as an engineer and a researcher, but it also taught me the importance of not putting blind faith in the models we build. AI is only as useful as the information we provide it with, and although I have deterministically controlled and limited the LLM’s answers, I am still not the author of those responses. Scepticism is key, and when something looks wrong, it is important to do further research to expand both my own knowledge and the knowledge of the chatbot so it is more accurate for all its users.</p>
+      <dl class="specs">
+        <dt>Grid</dt><dd>Every input constrained to a 5,520-point parameter grid</dd>
+        <dt>Tests</dt><dd>540+ regression tests exposed defects in the original codebase, which I corrected</dd>
+        <dt>Stack</dt><dd>Python, FastAPI, React, Docker</dd>
+      </dl>
+    </div>
+    <div class="media sticky">
+      <figure><button class="zoom" type="button" aria-label="Enlarge: The Sample Size Calculator’s guided assistant in a browser at chat.pmsims.com"><img src="img/pm-app.webp" width="1260" height="759" alt="The Sample Size Calculator’s guided assistant in a browser at chat.pmsims.com" loading="lazy" decoding="async"></button></figure>
+      <figure><button class="zoom" type="button" aria-label="Enlarge: Three verdict messages: an accepted input, a rejected input with its reason, and an input snapped to the nearest cached value"><img src="img/pm-verdicts.webp" width="1260" height="615" alt="Three verdict messages: an accepted input, a rejected input with its reason, and an input snapped to the nearest cached value" loading="lazy" decoding="async"></button><figcaption>Verdicts in the app: accepted, rejected with the reason, and snapped to the nearest simulated value with the change disclosed.</figcaption></figure>
+    </div>
+  </div>
+  <div class="wrap grid part">
+    <div>
+      <p class="eyebrow"><span>Evaluation, King’s College London</span><span>Presented at ISCB 2026, Freiburg</span></p>
+      <h4>Does it work?</h4>
+      <p>We tested the chatbot with a Python script that acted as a researcher. This was used to probe the pmsims chatbot with various sample-size scenarios, numerical edge cases and open-ended conversations with different combinations of guardrails. Results (on the right) show that with no guardrails (G0), the chatbot never gave the correct outcome and instead ‘guessed’ the answer with statistical rules it thought to be true. By adding more layers to the guardrails, Gemini eventually gave the correct outcome in all 90 conversations – with the deterministic checks, the layer I worked on, giving the largest gain.</p>
+      <p>After the work was proven to be successful, it was presented as a peer-reviewed conference abstract at ISCB 2026 in Freiburg.</p>
+      <div class="cite"><b>Peer-reviewed abstract, ISCB 2026, Freiburg</b>Carr E, Obi S, Olaniran OR, Shamsutdinova D, Zimmer F, Markham S, Stahl D, Forbes G. AI-based statistical tools with guardrails: building and validating a chatbot for sample size calculation. 47th Annual Conference of the International Society for Clinical Biostatistics (ISCB 2026), Freiburg, Germany, September 2026.</div>
+    </div>
+    <div class="media">
+      <figure>
+        <p class="figtitle">Correct outcome delivered, Gemini, 90 conversations per condition</p>
+        <div class="vbars" role="img" aria-label="G0 no guardrails 0 of 90; G1 plus pmsims cache 30 of 90; G2 plus reviewed guidance 40 of 90; G3 plus deterministic checks 90 of 90">
+          <div class="plot"><div class="col"><span class="val">0/90</span><div class="bar" style="height:calc((100% - 26px) * 0.0000);background:transparent"></div></div><div class="col"><span class="val">30/90</span><div class="bar" style="height:calc((100% - 26px) * 0.3333);background:var(--mid)"></div></div><div class="col"><span class="val">40/90</span><div class="bar" style="height:calc((100% - 26px) * 0.4444);background:var(--deep)"></div></div><div class="col"><span class="val">90/90</span><div class="bar" style="height:calc((100% - 26px) * 1.0000);background:var(--royal)"></div></div></div><div class="keys"><div><b>G0</b>No guardrails</div><div><b>G1</b>+ pmsims cache</div><div><b>G2</b>+ reviewed guidance</div><div><b>G3</b>+ deterministic checks</div></div>
+        </div>
+      </figure>
+      <div class="tiles">
+        <div class="tile t1"><b>45/45</b>sample sizes shown came from pmsims unchanged</div>
+        <div class="tile t4"><b>85/90</b>gave a number anyway with no cache</div>
+        <div class="tile t3"><b>78/90</b>appropriate outcomes with GPT, same guardrails</div>
+      </div>
+    </div>
+  </div>
+  <figure class="wrap poster"><button class="zoom" type="button" aria-label="Enlarge: Poster: Can you trust a chatbot with your sample size? Sean Obi and Dr Ewan Carr, with HDR UK and King’s College London"><img src="img/pm-poster.webp" width="2200" height="1555" alt="Poster: Can you trust a chatbot with your sample size? Sean Obi and Dr Ewan Carr, with HDR UK and King’s College London" loading="lazy" decoding="async"></button></figure>
+</article>
+
+<article class="proj band" id="brain-age">
+  <div class="wrap grid">
+    <div>
+      <p class="eyebrow"><span>MEng final-year thesis, Imperial College London</span><span>Oct 2026 – Jun 2027, supervised by Dr Amy Howard</span></p>
+      <h3>Deep Learning Brain Age Prediction for Early Detection of Atypical Neurodevelopment in Neonates</h3>
+      <p>My interest in the brain and in neuroscience actually started in my first year of university, taking Intro to Psychology. That, along with my medical science classes, really framed my basic understanding of the morphology in the brain and how deviations from typical development are expressed in social settings.</p>
+      <p>I’ve been a part of quite a few computational and clinical research projects, all of which have influenced the type of research I want to pursue now. Collaborating with my supervisor and PhDs at King’s College London to eventually get my work on the project peer-reviewed for an abstract at the ISCB 2026 conference (with me being the second author) was a pivotal part of my academic career that really solidified further research as something I wanted to do.</p>
+      <p>With those experiences, and my own interest in brain sciences, I was able to design my own final-year project with Dr Amy Howard in which I am making an AI diagnostic tool for neurodevelopment in neonates. The question I aim to answer is: can an infant’s “brain age” be estimated from MRI scans and used to flag babies that are developing atypically?</p>
+      <p>To do this, I am using the developing Human Connectome Project (dHCP) data which contains neonatal MRI scans and fitting them to Diffusion Kurtosis Imaging (DKI) equations at every voxel. Kurtosis measures how far the spread of water molecules in the brain deviates from the perfect Gaussian curve. Cell membranes and developing nerve fibres block and redirect that movement, so kurtosis rises as tissue becomes more complex, hence kurtosis can be used to predict brain age.</p>
+      <p>I will train a CNN (on 80% of the dHCP data) to predict age from the kurtosis maps of healthy full-term babies. That CNN will then be run on babies born preterm or treated in neonatal intensive care, and I will test whether a larger gap between predicted and real age corresponds to lower development scores later in life as infants. A regional model then shows where the brain lags behind the chronological age to pinpoint areas of concern for clinicians (e.g. “parietal lobe is 2 weeks behind”).</p>
+      <p>After completing my MS in Electrical Engineering, I would love to return to this project and work more on the hardware side, building neural implants that actually work as therapeutic interventions in response to lagging brain development.</p>
+    </div>
+    <div class="media sticky">
+      <figure><button class="zoom" type="button" aria-label="Enlarge: Pipeline: diffusion MRI, fit DKI per voxel, mean kurtosis map, then a CNN predicts brain age"><img src="img/brain-pipeline.webp" width="1104" height="375" alt="Pipeline: diffusion MRI, fit DKI per voxel, mean kurtosis map, then a CNN predicts brain age" loading="lazy" decoding="async"></button><figcaption>Data: 783 newborns (887 scans) from 26–45 weeks, ~590 with 18-month scores. Preterm babies are compared at their due-date age, since the CNN only knows the full-term ages it trained on.</figcaption></figure>
+      <div>
+        <p class="figtitle">How it works</p>
+        <ol class="steps">
+          <li class="s1"><b>1</b>Fit DKI</li><li class="s1"><b>2</b>80% train, 20% test</li><li class="s2"><b>3</b>Train</li>
+          <li class="s2"><b>4</b>Test on healthy</li><li class="s3"><b>5</b>Run on preterm</li><li class="s3"><b>6</b>Check outcomes</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</article>
+</section>
+
+<section id="software">
+<div class="divider d3 band"><div class="wrap"><svg class="pix" viewBox="0 0 425.7 227.7" aria-hidden="true" focusable="false"><path d="M33 0h29.3v29.7h-29.3zM66.2 0h29.3v29.7h-29.3zM99.2 0h29.3v29.7h-29.3zM198.2 0h29.3v29.7h-29.3zM231.2 0h29.3v29.7h-29.3zM264.2 0h29.3v29.7h-29.3zM297.2 0h29.3v29.7h-29.3zM0 33h29.3v29.7h-29.3zM132.2 33h29.3v29.7h-29.3zM330.3 33h29.3v29.7h-29.3zM0 66h29.3v29.7h-29.3zM99.2 66h29.3v29.7h-29.3zM132.2 66h29.3v29.7h-29.3zM330.3 66h29.3v29.7h-29.3zM0 99h29.3v29.7h-29.3zM66.2 99h29.3v29.7h-29.3zM132.2 99h29.3v29.7h-29.3zM231.2 99h29.3v29.7h-29.3zM264.2 99h29.3v29.7h-29.3zM297.2 99h29.3v29.7h-29.3zM0 132h29.3v29.7h-29.3zM33 132h29.3v29.7h-29.3zM132.2 132h29.3v29.7h-29.3zM330.3 132h29.3v29.7h-29.3zM0 165h29.3v29.7h-29.3zM132.2 165h29.3v29.7h-29.3zM330.3 165h29.3v29.7h-29.3zM33 198h29.3v29.7h-29.3zM66.2 198h29.3v29.7h-29.3zM99.2 198h29.3v29.7h-29.3zM198.2 198h29.3v29.7h-29.3zM231.2 198h29.3v29.7h-29.3zM264.2 198h29.3v29.7h-29.3zM297.2 198h29.3v29.7h-29.3zM396.3 198h29.3v29.7h-29.3z"/></svg><h2>Software and Games</h2></div></div>
+
+<article class="proj band gb" id="gameboy">
+  <div class="wrap grid">
+    <div>
+      <p class="eyebrow"><span>Personal project</span><span>Aug 2026 – Present</span></p>
+      <svg class="pix" viewBox="0 0 245.2 41.3" role="img" aria-label="GameBoy" focusable="false"><path d="M6 0h5v5.3h-5zM12 0h5v5.3h-5zM18 0h5v5.3h-5zM42 0h5v5.3h-5zM48 0h5v5.3h-5zM54 0h5v5.3h-5zM72.2 0h5v5.3h-5zM96.2 0h5v5.3h-5zM108.2 0h5v5.3h-5zM114.2 0h5v5.3h-5zM120.2 0h5v5.3h-5zM126.2 0h5v5.3h-5zM132.2 0h5v5.3h-5zM144.2 0h5v5.3h-5zM150.2 0h5v5.3h-5zM156.2 0h5v5.3h-5zM162.2 0h5v5.3h-5zM186.2 0h5v5.3h-5zM192.2 0h5v5.3h-5zM198.2 0h5v5.3h-5zM216.2 0h5v5.3h-5zM240.2 0h5v5.3h-5zM0 6h5v5.3h-5zM24 6h5v5.3h-5zM36 6h5v5.3h-5zM60 6h5v5.3h-5zM72.2 6h5v5.3h-5zM78.2 6h5v5.3h-5zM90.2 6h5v5.3h-5zM96.2 6h5v5.3h-5zM108.2 6h5v5.3h-5zM144.2 6h5v5.3h-5zM168.2 6h5v5.3h-5zM180.2 6h5v5.3h-5zM204.2 6h5v5.3h-5zM216.2 6h5v5.3h-5zM240.2 6h5v5.3h-5zM0 12h5v5.3h-5zM36 12h5v5.3h-5zM60 12h5v5.3h-5zM72.2 12h5v5.3h-5zM84.2 12h5v5.3h-5zM96.2 12h5v5.3h-5zM108.2 12h5v5.3h-5zM144.2 12h5v5.3h-5zM168.2 12h5v5.3h-5zM180.2 12h5v5.3h-5zM204.2 12h5v5.3h-5zM222.2 12h5v5.3h-5zM234.2 12h5v5.3h-5zM0 18h5v5.3h-5zM12 18h5v5.3h-5zM18 18h5v5.3h-5zM24 18h5v5.3h-5zM36 18h5v5.3h-5zM42 18h5v5.3h-5zM48 18h5v5.3h-5zM54 18h5v5.3h-5zM60 18h5v5.3h-5zM72.2 18h5v5.3h-5zM84.2 18h5v5.3h-5zM96.2 18h5v5.3h-5zM108.2 18h5v5.3h-5zM114.2 18h5v5.3h-5zM120.2 18h5v5.3h-5zM126.2 18h5v5.3h-5zM144.2 18h5v5.3h-5zM150.2 18h5v5.3h-5zM156.2 18h5v5.3h-5zM162.2 18h5v5.3h-5zM180.2 18h5v5.3h-5zM204.2 18h5v5.3h-5zM228.2 18h5v5.3h-5zM0 24h5v5.3h-5zM24 24h5v5.3h-5zM36 24h5v5.3h-5zM60 24h5v5.3h-5zM72.2 24h5v5.3h-5zM96.2 24h5v5.3h-5zM108.2 24h5v5.3h-5zM144.2 24h5v5.3h-5zM168.2 24h5v5.3h-5zM180.2 24h5v5.3h-5zM204.2 24h5v5.3h-5zM228.2 24h5v5.3h-5zM0 30h5v5.3h-5zM24 30h5v5.3h-5zM36 30h5v5.3h-5zM60 30h5v5.3h-5zM72.2 30h5v5.3h-5zM96.2 30h5v5.3h-5zM108.2 30h5v5.3h-5zM144.2 30h5v5.3h-5zM168.2 30h5v5.3h-5zM180.2 30h5v5.3h-5zM204.2 30h5v5.3h-5zM228.2 30h5v5.3h-5zM6 36h5v5.3h-5zM12 36h5v5.3h-5zM18 36h5v5.3h-5zM24 36h5v5.3h-5zM36 36h5v5.3h-5zM60 36h5v5.3h-5zM72.2 36h5v5.3h-5zM96.2 36h5v5.3h-5zM108.2 36h5v5.3h-5zM114.2 36h5v5.3h-5zM120.2 36h5v5.3h-5zM126.2 36h5v5.3h-5zM132.2 36h5v5.3h-5zM144.2 36h5v5.3h-5zM150.2 36h5v5.3h-5zM156.2 36h5v5.3h-5zM162.2 36h5v5.3h-5zM186.2 36h5v5.3h-5zM192.2 36h5v5.3h-5zM198.2 36h5v5.3h-5zM228.2 36h5v5.3h-5z"/></svg>
+      <h3>One handheld, two systems</h3>
+      <p>I’ve always loved video games since I was a little kid – especially Nintendo. As a bioengineer, I believe it is my duty to use my skills to make wider contributions to the medical field. Although engineering advances in healthcare are fun ... so are video games! I decided I would learn how to use my hardware skills to rebuild a GameBoy Advance so it houses two systems. The original motherboard still runs Nintendo cartridges, and a Raspberry Pi Zero 2 W was connected to run some retro video games I coded in Java and Python. I rebuilt the rest of the device around the two boards.</p>
+      <div class="dual" role="img" aria-label="The original motherboard and a Raspberry Pi Zero 2 W both connect through a physical switch to the shared screen and buttons">
+        <div class="stack"><div class="box b1">Original motherboard<small>Plays genuine cartridges</small></div><div class="box b2">Raspberry Pi Zero 2 W<small>Runs my games</small></div></div>
+        <i>→</i><div class="box b3">Physical switch<small>Selects which system is live</small></div>
+        <i>→</i><div class="box b4">Screen and buttons<small>Shared by both</small></div>
+      </div>
+      <dl class="specs">
+        <dt>Fitted</dt><dd>IPS LCD and driver board, Li-Po battery, USB-C charging and power-management module, replacement shell and buttons</dd>
+        <dt>Built</dt><dd>Custom perfboard PCB, selector switch and wiring; soldered and insulated with Kapton tape</dd>
+      </dl>
+    </div>
+    <div class="media">
+      <figure><button class="zoom" type="button" aria-label="Enlarge: The GameBoy Advance taken apart on a blue mat, with its motherboard, perfboard, new screen, shell and tools"><img src="img/gb-open.webp" width="1254" height="723" alt="The GameBoy Advance taken apart on a blue mat, with its motherboard, perfboard, new screen, shell and tools" loading="lazy" decoding="async"></button><figcaption>Opened up: the original motherboard, the perfboard with its wiring, the new screen in the replacement shell, and the tools</figcaption></figure>
+      <div class="pair">
+        <figure><button class="zoom" type="button" aria-label="Enlarge: Sean holding the finished blue GameBoy running Flappy Bird"><img src="img/gb-finished.webp" width="615" height="597" alt="Sean holding the finished blue GameBoy running Flappy Bird" loading="lazy" decoding="async"></button><figcaption>The finished build, running Flappy Bird</figcaption></figure>
+        <figure><button class="zoom" type="button" aria-label="Enlarge: Sean soldering the wiring at a workbench"><img src="img/gb-soldering.webp" width="615" height="597" alt="Sean soldering the wiring at a workbench" loading="lazy" decoding="async"></button><figcaption>Soldering the wiring</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="proj band" id="retro-games">
+  <div class="wrap">
+    <p class="eyebrow">Personal projects</p>
+    <h3>Retro games</h3>
+    <p style="max-width:70ch">These are a few of the small programs I wrote while teaching myself object-oriented programming in Python and Java. Most of them are real-time arcade games made using a game loop, collision detection and simple physics.</p>
+    <p class="label">Select a game</p>
+    <div class="games">
+      <figure class="game" id="tic-tac-toe"><button class="zoom" type="button" aria-label="Enlarge: Tic-Tac-Toe: X is the winner"><img src="img/game-tictactoe.webp" width="444" height="573" alt="Tic-Tac-Toe: X is the winner" loading="lazy" decoding="async"></button><small>Java Swing</small><h5>Tic-Tac-Toe</h5><div class="keys"><kbd>Click</kbd></div></figure>
+      <figure class="game" id="snake"><button class="zoom" type="button" aria-label="Enlarge: Snake game with a green snake and red food"><img src="img/game-snake.webp" width="447" height="573" alt="Snake game with a green snake and red food" loading="lazy" decoding="async"></button><small>Python Tkinter</small><h5>Snake</h5><div class="keys"><kbd>← ↑ ↓ →</kbd></div></figure>
+      <figure class="game" id="sudoku"><button class="zoom" type="button" aria-label="Enlarge: Sudoku grid"><img src="img/game-sudoku.webp" width="447" height="573" alt="Sudoku grid" loading="lazy" decoding="async"></button><small>Java Swing</small><h5>Sudoku</h5><div class="keys"><kbd>Click</kbd></div></figure>
+      <figure class="game" id="flappy-bird"><button class="zoom" type="button" aria-label="Enlarge: Flappy Bird between green pipes"><img src="img/game-flappy.webp" width="447" height="573" alt="Flappy Bird between green pipes" loading="lazy" decoding="async"></button><small>Java Swing</small><h5>Flappy Bird</h5><div class="keys"><kbd>Space</kbd></div></figure>
+      <figure class="game" id="pac-man"><button class="zoom" type="button" aria-label="Enlarge: Pac-Man maze with ghosts"><img src="img/game-pacman.webp" width="447" height="573" alt="Pac-Man maze with ghosts" loading="lazy" decoding="async"></button><small>Java Swing</small><h5>Pac-Man</h5><div class="keys"><kbd>← ↑ ↓ →</kbd><kbd>Space</kbd></div></figure>
+    </div>
+    <a class="repo" href="https://github.com/Sean-Obi" target="_blank" rel="noopener">Source for all five at github.com/Sean-Obi</a>
+  </div>
+</article>
+</section>
+
+<section id="current">
+<div class="divider d4 band"><div class="wrap"><svg class="pix" viewBox="0 0 425.7 227.7" aria-hidden="true" focusable="false"><path d="M33 0h29.3v29.7h-29.3zM66.2 0h29.3v29.7h-29.3zM99.2 0h29.3v29.7h-29.3zM297.2 0h29.3v29.7h-29.3zM0 33h29.3v29.7h-29.3zM132.2 33h29.3v29.7h-29.3zM264.2 33h29.3v29.7h-29.3zM297.2 33h29.3v29.7h-29.3zM0 66h29.3v29.7h-29.3zM99.2 66h29.3v29.7h-29.3zM132.2 66h29.3v29.7h-29.3zM231.2 66h29.3v29.7h-29.3zM297.2 66h29.3v29.7h-29.3zM0 99h29.3v29.7h-29.3zM66.2 99h29.3v29.7h-29.3zM132.2 99h29.3v29.7h-29.3zM198.2 99h29.3v29.7h-29.3zM297.2 99h29.3v29.7h-29.3zM0 132h29.3v29.7h-29.3zM33 132h29.3v29.7h-29.3zM132.2 132h29.3v29.7h-29.3zM198.2 132h29.3v29.7h-29.3zM231.2 132h29.3v29.7h-29.3zM264.2 132h29.3v29.7h-29.3zM297.2 132h29.3v29.7h-29.3zM330.3 132h29.3v29.7h-29.3zM0 165h29.3v29.7h-29.3zM132.2 165h29.3v29.7h-29.3zM297.2 165h29.3v29.7h-29.3zM33 198h29.3v29.7h-29.3zM66.2 198h29.3v29.7h-29.3zM99.2 198h29.3v29.7h-29.3zM297.2 198h29.3v29.7h-29.3zM396.3 198h29.3v29.7h-29.3z"/></svg><h2>Current projects</h2></div></div>
+
+<article class="proj band" id="pinch-force">
+  <div class="wrap grid">
+    <div>
+      <p class="eyebrow"><span>Ongoing personal project</span><span>Oct 2026 – Present</span></p>
+      <h3>ESP32-Based Pinch Force Meter – Force Zone</h3>
+      <p>In my third year of Molecular Bioengineering, I studied Tissue Engineering and Regenerative Medicine. In this class, I researched neurodegenerative diseases such as Parkinson’s disease (PD) and amyotrophic lateral sclerosis (ALS). Certain neurological diseases disrupt the function of motor neurones, so after taking this module, I explored how I could use electronics to combat this.</p>
+      <p>I am in the process of building a pinch force meter that can track finger strength in neurological rehabilitation patients. On the right is a prototype of two half-bridge strain gauges, mounted back-to-back between my thumb and index finger to form a Wheatstone bridge. I’m currently calibrating the readings against a known reference, and I have also built a biofeedback game in Python called Force Zone, an interactive way to track patients’ progress. The patient squeezes the strain gauges and holds them steady within a target force band that narrows as their strength and precision improve.</p>
+      <p>In future work, I will explore how machine learning can be used to forecast patient recovery timelines. By using publicly available longitudinal neurological rehabilitation datasets, including spinal cord injury recovery data, individual recovery trajectories could be predicted. However, these datasets rely primarily on clinical motor-function scores rather than direct pinch-force measurements, which limits how reliable they’ll be for predicting pinch-force recovery. Therefore, further clinical validation will be needed to develop reliable, personalised recovery predictions.</p>
+    </div>
+    <div class="media sticky">
+      <div class="pair">
+        <figure><button class="zoom" type="button" aria-label="Enlarge: The pinch gauge held between thumb and index finger, wired to a breadboard"><img src="img/pinch-photo.webp" width="591" height="513" alt="The pinch gauge held between thumb and index finger, wired to a breadboard" loading="lazy" decoding="async"></button><figcaption>The pinch gauge, wired to the breadboard</figcaption></figure>
+        <figure>
+          <ol class="levels">
+            <li class="s1"><b>1</b>Reach the target band</li>
+            <li class="s2"><b>2</b>Hold it steady</li>
+            <li class="s3"><b>3</b>Narrow the band to ±0.5 N</li>
+            <li class="s4"><b>4</b>Track a moving target</li>
+          </ol>
+          <figcaption>Force Zone difficulty levels</figcaption>
+        </figure>
+      </div>
+      <div class="flow" role="img" aria-label="Signal chain: strain gauges, Wheatstone bridge, HX711 ADC, ESP32-S3, Force Zone"><span>Strain gauges</span><i>→</i><span>Wheatstone bridge</span><i>→</i><span>HX711 ADC</span><i>→</i><span>ESP32-S3</span><i>→</i><span class="hi">Force Zone</span></div>
+      <figure><button class="zoom" type="button" aria-label="Enlarge: The Force Zone app: device setup, a force gauge reading 14.6 N, a live pinch force trace and trial metrics"><img src="img/pinch-app.webp" width="1257" height="711" alt="The Force Zone app: device setup, a force gauge reading 14.6 N, a live pinch force trace and trial metrics" loading="lazy" decoding="async"></button><figcaption>The Force Zone app: a 15 N target with a ±1 N green zone, live force trace and session metrics.</figcaption></figure>
+    </div>
+  </div>
+</article>
+
+<article class="proj band" id="rl-circuits">
+  <div class="wrap grid wide">
+    <div>
+      <p class="eyebrow"><span>Ongoing research project, Imperial College London</span><span>Nov 2026 – Present</span></p>
+      <h3>Reinforcement Learning for Circuit Design</h3>
+      <p>Deep Symbolic Optimization (DSO) uses reinforcement learning to write equations one symbol at a time, rewarding the agent only for its best attempts in each batch, so that it learns to find the single best answer rather than to do well on average. To my knowledge, DSO’s risk-seeking approach hasn’t yet been applied to circuit design. It works by the agent picking some components from a parts bin; NGSpice then simulates each finished circuit and the reward is based on how closely the circuit’s simulated response matches the target response, such as a 1 kHz low-pass filter.</p>
+      <p>I will first reproduce DSO’s results – in their tests, the agent is given data generated by a hidden formula and must rediscover the formula from the data. I will then run my main experiment: whether DSO’s risk-seeking approach finds working circuits using fewer simulations than Proximal Policy Optimization (PPO), a widely used standard reinforcement learning method.</p>
+    </div>
+    <div class="media">
+      <figure><button class="zoom" type="button" aria-label="Enlarge: Four steps: the agent builds a candidate circuit, NGSpice simulates it, the response is evaluated against the target, and the best circuits update the policy"><img src="img/rl-loop.webp" width="1500" height="766" alt="Four steps: the agent builds a candidate circuit, NGSpice simulates it, the response is evaluated against the target, and the best circuits update the policy" loading="lazy" decoding="async"></button></figure>
+      <figure><p class="figtitle">Example candidate circuits and their simulated responses</p><button class="zoom" type="button" aria-label="Enlarge: Three failed candidate filters and the best candidate, each with its frequency response against the 1 kHz low-pass target"><img src="img/rl-candidates.webp" width="1500" height="621" alt="Three failed candidate filters and the best candidate, each with its frequency response against the 1 kHz low-pass target" loading="lazy" decoding="async"></button><figcaption>Example responses calculated from the component values shown. Blue is the 1 kHz target; dashed orange is each candidate.</figcaption></figure>
+    </div>
+  </div>
+</article>
+</section>
+</main>
+
+<footer class="foot" id="contact">
+  <svg class="pix ecg" viewBox="0 0 842 54" aria-hidden="true" focusable="false"><path d="M47 0h4.3v4h-4.3zM188 0h4.3v4h-4.3zM329 0h4.3v4h-4.3zM470 0h4.3v4h-4.3zM615.7 0h4.3v4h-4.3zM756.7 0h4v4h-4zM47 4.7h4.3v4h-4.3zM188 4.7h4.3v4h-4.3zM329 4.7h4.3v4h-4.3zM470 4.7h4.3v4h-4.3zM611 4.7h4.3v4h-4.3zM615.7 4.7h4v4h-4zM756.7 4.7h4v4h-4zM47 9.3h4.3v4h-4.3zM188 9.3h4v4h-4zM329 9.3h4.3v4h-4.3zM470 9.3h4v4h-4zM474.7 9.3h4.3v4h-4.3zM611 9.3h4.3v4h-4.3zM615.7 9.3h4.3v4h-4.3zM752 9.3h4.3v4h-4.3zM756.7 9.3h4v4h-4zM42.7 13.7h4v4h-4zM47 13.7h4v4h-4zM188 13.7h4.3v4h-4.3zM329 13.7h4v4h-4zM333.3 13.7h4.3v4h-4.3zM470 13.7h4v4h-4zM474.7 13.7h4v4h-4zM611 13.7h4.3v8.7h-4.3zM615.7 13.7h4.3v4h-4.3zM752 13.7h4.3v8.7h-4.3zM756.7 13.7h4v4h-4zM42.7 18h4v4.3h-4zM47 18h4.3v4.3h-4.3zM183.7 18h4v4.3h-4zM188 18h4v4.3h-4zM329 18h4v4.3h-4zM333.3 18h4.3v4.3h-4.3zM470 18h4v4.3h-4zM474.7 18h4v4.3h-4zM615.7 18h4v4.3h-4zM756.7 18h4v4.3h-4zM42.7 22.7h4v9h-4zM47 22.7h4.3v9h-4.3zM183.7 22.7h4v9h-4zM188 22.7h8.7v4.3h-8.7zM329 22.7h4v9h-4zM333.3 22.7h4.3v9h-4.3zM470 22.7h4v9h-4zM474.7 22.7h4.3v9h-4.3zM611 22.7h4.3v9h-4.3zM615.7 22.7h4v9h-4zM752 22.7h4.3v9h-4.3zM756.7 22.7h4v9h-4zM192.7 27.3h4v4.3h-4zM324.3 27.3h4.3v4.3h-4.3zM69.7 31.7h4.3v4.3h-4.3zM74.3 31.7h4v4.3h-4zM160.7 31.7h8.7v4.3h-8.7zM351.7 31.7h4.3v4.3h-4.3zM593 31.7h4v4.3h-4zM734 31.7h4v4.3h-4zM19.7 32h4.3v4h-4.3zM24.3 32h4v4h-4zM28.7 32h4.3v4h-4.3zM42.7 32h4v4h-4zM51.7 32h4v4h-4zM78.7 32h4.3v4h-4.3zM83.3 32h4.3v4h-4.3zM169.7 32h4.3v4h-4.3zM183.7 32h4v4h-4zM192.7 32h4v4h-4zM210.7 32h4.3v4h-4.3zM215.3 32h4v4h-4zM219.7 32h4.3v4h-4.3zM224.3 32h4.3v4h-4.3zM229 32h4.3v4h-4.3zM301.7 32h8.7v4h-8.7zM311 32h4v4h-4zM324.3 32h4.3v4h-4.3zM333.7 32h4v4h-4zM356.3 32h4v4h-4zM360.7 32h9v4h-9zM370 32h4.3v4h-4.3zM442.7 32h9v4h-9zM452 32h4v4h-4zM465.3 32h4.3v4h-4.3zM470 32h4v4h-4zM474.7 32h4v4h-4zM497.3 32h4v4h-4zM502 32h4.3v4h-4.3zM506.7 32h4v4h-4zM511 32h4v4h-4zM583.7 32h4v4h-4zM588.3 32h4.3v4h-4.3zM611 32h4.3v4h-4.3zM615.7 32h4v4h-4zM638.3 32h4.3v4h-4.3zM643 32h4v4h-4zM647.3 32h4.3v4h-4.3zM652 32h4v4h-4zM729.3 32h4.3v4h-4.3zM738.3 32h4.3v4h-4.3zM752.3 32h4v4h-4zM756.7 32h4v4h-4zM761 32h4.3v4h-4.3zM779.3 32h4.3v4h-4.3zM784 32h4v4h-4zM788.3 32h4.3v4h-4.3zM793 32h4v4h-4zM0 36.3h1v4.3h-1zM1.3 36.3h4.3v4.3h-4.3zM6 36.3h4v4.3h-4zM10.7 36.3h4.3v4.3h-4.3zM15.3 36.3h4v4.3h-4zM19.7 36.3h4.3v4.3h-4.3zM28.7 36.3h8.7v4.3h-8.7zM38 36.3h4.3v4.3h-4.3zM42.7 36.3h4v4.3h-4zM51.7 36.3h4v4.3h-4zM56 36.3h8.7v4.3h-8.7zM65.3 36.3h4.3v4.3h-4.3zM70 36.3h4v4.3h-4zM83.3 36.3h9v4.3h-9zM92.7 36.3h4v4.3h-4zM97 36.3h4.3v4.3h-4.3zM101.7 36.3h4v4.3h-4zM106 36.3h4.3v4.3h-4.3zM110.7 36.3h4v4.3h-4zM115 36.3h4.7v4.3h-4.7zM120 36.3h4v4.3h-4zM124.3 36.3h4.3v4.3h-4.3zM129 36.3h4v4.3h-4zM133.3 36.3h4.3v4.3h-4.3zM138 36.3h4v4.3h-4zM142.3 36.3h4.7v4.3h-4.7zM147.3 36.3h4v4.3h-4zM151.7 36.3h4.3v4.3h-4.3zM156.3 36.3h4v4.3h-4zM160.7 36.3h4.3v4.3h-4.3zM170 36.3h8.7v4.3h-8.7zM179 36.3h8.7v4.3h-8.7zM192.7 36.3h4v4.3h-4zM197.3 36.3h8.7v4.3h-8.7zM206.3 36.3h4v4.3h-4zM210.7 36.3h4.3v4.3h-4.3zM229 36.3h4.3v4.3h-4.3zM233.7 36.3h4v4.3h-4zM238 36.3h4.3v4.3h-4.3zM242.7 36.3h4v4.3h-4zM247 36.3h8.7v4.3h-8.7zM256.3 36.3h4.3v4.3h-4.3zM261 36.3h4v4.3h-4zM265.3 36.3h4.3v4.3h-4.3zM270 36.3h4v4.3h-4zM274.3 36.3h8.7v4.3h-8.7zM283.7 36.3h4.3v4.3h-4.3zM288.3 36.3h4v4.3h-4zM292.7 36.3h4v4.3h-4zM297 36.3h4.3v4.3h-4.3zM301.7 36.3h4.3v4.3h-4.3zM311 36.3h4v4.3h-4zM315.3 36.3h4.3v4.3h-4.3zM320 36.3h4v4.3h-4zM324.3 36.3h4.3v4.3h-4.3zM333.7 36.3h4.3v4.3h-4.3zM338.3 36.3h4v4.3h-4zM342.7 36.3h4.3v4.3h-4.3zM347.3 36.3h4v4.3h-4zM351.7 36.3h4.3v4.3h-4.3zM370 36.3h4.3v4.3h-4.3zM374.7 36.3h4v4.3h-4zM379 36.3h4.3v4.3h-4.3zM383.7 36.3h4v4.3h-4zM388 36.3h9v4.3h-9zM397.3 36.3h4.3v4.3h-4.3zM402 36.3h4v4.3h-4zM406.3 36.3h8.7v4.3h-8.7zM415.3 36.3h9v4.3h-9zM424.7 36.3h4v4.3h-4zM429 36.3h4.3v4.3h-4.3zM433.7 36.3h4v4.3h-4zM438 36.3h4.3v4.3h-4.3zM442.7 36.3h4.3v4.3h-4.3zM452 36.3h4v4.3h-4zM456.3 36.3h4.3v4.3h-4.3zM461 36.3h4v4.3h-4zM465.3 36.3h4.3v4.3h-4.3zM474.7 36.3h4.3v4.3h-4.3zM479.3 36.3h4v4.3h-4zM483.7 36.3h4.3v4.3h-4.3zM488.3 36.3h4v4.3h-4zM492.7 36.3h4.3v4.3h-4.3zM511 36.3h4.3v4.3h-4.3zM515.7 36.3h4v4.3h-4zM520 36.3h8.7v4.3h-8.7zM529.3 36.3h4.3v4.3h-4.3zM534 36.3h4v4.3h-4zM538.3 36.3h4v4.3h-4zM542.7 36.3h4.3v4.3h-4.3zM547.3 36.3h4v4.3h-4zM551.7 36.3h4.3v4.3h-4.3zM556.7 36.3h4v4.3h-4zM561 36.3h4.3v4.3h-4.3zM565.7 36.3h4v4.3h-4zM570 36.3h4.3v4.3h-4.3zM574.7 36.3h4v4.3h-4zM579 36.3h9v4.3h-9zM597.3 36.3h4.3v4.3h-4.3zM602 36.3h4v4.3h-4zM606.3 36.3h9v4.3h-9zM615.7 36.3h4.3v4.3h-4.3zM620.3 36.3h4v4.3h-4zM624.7 36.3h8.7v4.3h-8.7zM633.7 36.3h9v4.3h-9zM652 36.3h4v4.3h-4zM656.3 36.3h4.3v4.3h-4.3zM661 36.3h9v4.3h-9zM670.3 36.3h4v4.3h-4zM674.7 36.3h4.3v4.3h-4.3zM679.3 36.3h4v4.3h-4zM683.7 36.3h4.3v4.3h-4.3zM688.3 36.3h4v4.3h-4zM693 36.3h4.3v4.3h-4.3zM697.7 36.3h4v4.3h-4zM702 36.3h4.3v4.3h-4.3zM706.7 36.3h4v4.3h-4zM711 36.3h4.3v4.3h-4.3zM715.7 36.3h4v4.3h-4zM720.3 36.3h4.3v4.3h-4.3zM725 36.3h4v4.3h-4zM729.3 36.3h4.3v4.3h-4.3zM738.3 36.3h8.7v4.3h-8.7zM747.7 36.3h4.3v4.3h-4.3zM752.3 36.3h4v4.3h-4zM761.3 36.3h4v4.3h-4zM765.7 36.3h8.7v4.3h-8.7zM775 36.3h4v4.3h-4zM779.3 36.3h4.3v4.3h-4.3zM793 36.3h4v4.3h-4zM797.3 36.3h4.3v4.3h-4.3zM802 36.3h4v4.3h-4zM806.7 36.3h4.3v4.3h-4.3zM811.3 36.3h4v4.3h-4zM815.7 36.3h4.3v4.3h-4.3zM820.3 36.3h4v4.3h-4zM824.7 36.3h8.7v4.3h-8.7zM834 36.3h4.3v4.3h-4.3zM838.7 36.3h3.3v4.3h-3.3zM38 41h4.3v4h-4.3zM42.7 41h4v4h-4zM51.7 41h4v4h-4zM56 41h4.3v4h-4.3zM183.7 41h4v4h-4zM192.7 41h4v4h-4zM197.3 41h4v4h-4zM324.3 41h4.3v4h-4.3zM333.7 41h4.3v4h-4.3zM338.3 41h4v4h-4zM465.3 41h4.3v4h-4.3zM474.7 41h4.3v4h-4.3zM479.3 41h4v4h-4zM606.3 41h4.3v4h-4.3zM615.7 41h4.3v4h-4.3zM620.3 41h4v4h-4zM747.7 41h4.3v4h-4.3zM752.3 41h4v4h-4zM761 41h4.3v4h-4.3zM765.7 41h4.3v4h-4.3zM51.7 45.3h4v4.3h-4zM192.7 45.3h4v4.3h-4zM197 45.3h4.3v4.3h-4.3zM333.7 45.3h4.3v4.3h-4.3zM338.3 45.3h4v4.3h-4zM474.7 45.3h4.3v4.3h-4.3zM479.3 45.3h4v4.3h-4zM620.3 45.3h4v4.3h-4zM761 45.3h4.3v4.3h-4.3zM51.7 50h4v4h-4zM192.7 50h4v4h-4zM333.7 50h4v4h-4zM479.3 50h4v4h-4zM620.3 50h4v4h-4zM761 50h4.3v4h-4.3z"/></svg>
+  <div class="band">
+    <div class="wrap">
+      <svg class="pix ty" viewBox="0 0 481.3 63" role="img" aria-label="Thank you." focusable="false"><path d="M0 0h8.3v8.3h-8.3zM9 0h8.3v8.3h-8.3zM18.2 0h8.3v8.3h-8.3zM27.3 0h8.3v8.3h-8.3zM36.3 0h8.3v8.3h-8.3zM54.7 0h8.3v8.3h-8.3zM91 0h8.3v8.3h-8.3zM118.3 0h8.3v8.3h-8.3zM127.3 0h8.3v8.3h-8.3zM136.5 0h8.3v8.3h-8.3zM163.7 0h8.3v8.3h-8.3zM200 0h8.3v8.3h-8.3zM218.3 0h8.3v8.3h-8.3zM254.7 0h8.3v8.3h-8.3zM309.3 0h8.3v8.3h-8.3zM345.7 0h8.3v8.3h-8.3zM373 0h8.3v8.3h-8.3zM382 0h8.3v8.3h-8.3zM391 0h8.3v8.3h-8.3zM418.3 0h8.3v8.3h-8.3zM454.8 0h8.3v8.3h-8.3zM18.2 9.2h8.3v8.3h-8.3zM54.7 9.2h8.3v8.3h-8.3zM91 9.2h8.3v8.3h-8.3zM109.3 9.2h8.3v8.3h-8.3zM145.3 9.2h8.3v8.3h-8.3zM163.7 9.2h8.3v8.3h-8.3zM172.7 9.2h8.3v8.3h-8.3zM200 9.2h8.3v8.3h-8.3zM218.3 9.2h8.3v8.3h-8.3zM245.7 9.2h8.3v8.3h-8.3zM309.3 9.2h8.3v8.3h-8.3zM345.7 9.2h8.3v8.3h-8.3zM363.8 9.2h8.3v8.3h-8.3zM400.3 9.2h8.3v8.3h-8.3zM418.3 9.2h8.3v8.3h-8.3zM454.8 9.2h8.3v8.3h-8.3zM18.2 18.2h8.3v8.3h-8.3zM54.7 18.2h8.3v8.3h-8.3zM91 18.2h8.3v8.3h-8.3zM109.3 18.2h8.3v8.3h-8.3zM145.3 18.2h8.3v8.3h-8.3zM163.7 18.2h8.3v8.3h-8.3zM182 18.2h8.3v8.3h-8.3zM200 18.2h8.3v8.3h-8.3zM218.3 18.2h8.3v8.3h-8.3zM236.5 18.2h8.3v8.3h-8.3zM318.3 18.2h8.3v8.3h-8.3zM336.7 18.2h8.3v8.3h-8.3zM363.8 18.2h8.3v8.3h-8.3zM400.3 18.2h8.3v8.3h-8.3zM418.3 18.2h8.3v8.3h-8.3zM454.8 18.2h8.3v8.3h-8.3zM63.7 27.3h8.3v8.3h-8.3zM82 27.3h8.3v8.3h-8.3zM136.3 27.3h8.3v8.3h-8.3zM227.3 27.3h8.3v8.3h-8.3zM18.2 27.5h8.3v8.3h-8.3zM54.7 27.5h8.3v8.3h-8.3zM72.7 27.5h8.3v8.3h-8.3zM91 27.5h8.3v8.3h-8.3zM109.3 27.5h8.3v8.3h-8.3zM118.3 27.5h8.3v8.3h-8.3zM127.3 27.5h8.3v8.3h-8.3zM145.5 27.5h8.3v8.3h-8.3zM163.7 27.5h8.3v8.3h-8.3zM191 27.5h8.3v8.3h-8.3zM200 27.5h8.3v8.3h-8.3zM218.3 27.5h8.3v8.3h-8.3zM327.7 27.5h8.3v8.3h-8.3zM363.8 27.5h8.3v8.3h-8.3zM400.3 27.5h8.3v8.3h-8.3zM418.3 27.5h8.3v8.3h-8.3zM454.8 27.5h8.3v8.3h-8.3zM18.2 36.5h8.3v8.3h-8.3zM54.7 36.5h8.3v8.3h-8.3zM91 36.5h8.3v8.3h-8.3zM109.3 36.5h8.3v8.3h-8.3zM145.3 36.5h8.3v8.3h-8.3zM163.7 36.5h8.3v8.3h-8.3zM200 36.5h8.3v8.3h-8.3zM218.3 36.5h8.3v8.3h-8.3zM236.5 36.5h8.3v8.3h-8.3zM327.7 36.5h8.3v8.3h-8.3zM363.8 36.5h8.3v8.3h-8.3zM400.3 36.5h8.3v8.3h-8.3zM418.3 36.5h8.3v8.3h-8.3zM454.8 36.5h8.3v8.3h-8.3zM18.2 45.5h8.3v8.3h-8.3zM54.7 45.5h8.3v8.3h-8.3zM91 45.5h8.3v8.3h-8.3zM109.3 45.5h8.3v8.3h-8.3zM145.3 45.5h8.3v8.3h-8.3zM163.7 45.5h8.3v8.3h-8.3zM200 45.5h8.3v8.3h-8.3zM218.3 45.5h8.3v8.3h-8.3zM245.7 45.5h8.3v8.3h-8.3zM327.7 45.5h8.3v8.3h-8.3zM363.8 45.5h8.3v8.3h-8.3zM400.3 45.5h8.3v8.3h-8.3zM418.3 45.5h8.3v8.3h-8.3zM454.8 45.5h8.3v8.3h-8.3zM254.7 54.5h8.3v8.3h-8.3zM18.2 54.7h8.3v8.3h-8.3zM54.7 54.7h8.3v8.3h-8.3zM91 54.7h8.3v8.3h-8.3zM109.3 54.7h8.3v8.3h-8.3zM145.3 54.7h8.3v8.3h-8.3zM163.7 54.7h8.3v8.3h-8.3zM200 54.7h8.3v8.3h-8.3zM218.3 54.7h8.3v8.3h-8.3zM327.7 54.7h8.3v8.3h-8.3zM373 54.7h8.3v8.3h-8.3zM382 54.7h8.3v8.3h-8.3zM391 54.7h8.3v8.3h-8.3zM427.5 54.7h8.3v8.3h-8.3zM436.7 54.7h8.3v8.3h-8.3zM445.7 54.7h8.3v8.3h-8.3zM473 54.7h8.3v8.3h-8.3z"/></svg>
+      <ul>
+        <li><a href="mailto:seanobi@icloud.com">seanobi@icloud.com</a></li>
+        <li><a href="https://github.com/Sean-Obi" target="_blank" rel="noopener">github.com/Sean-Obi</a></li>
+        <li><a href="https://www.linkedin.com/in/sean-obi" target="_blank" rel="noopener">linkedin.com/in/sean-obi</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Enlarged figure">
+  <button type="button" aria-label="Close">×</button>
+  <img alt="">
+  <p></p>
+</div>
+
+<script>
+{
+  const lb = document.getElementById('lb'), lbImg = lb.querySelector('img'), lbCap = lb.querySelector('p'), lbClose = lb.querySelector('button');
+  let last = null;
+  const open = b => {
+    const im = b.querySelector('img');
+    const cap = b.closest('figure')?.querySelector('figcaption');
+    lbImg.src = im.currentSrc || im.src;
+    lbImg.alt = im.alt;
+    lbCap.textContent = cap ? cap.textContent : im.alt;
+    last = b;
+    lb.classList.add('on');
+    document.body.style.overflow = 'hidden';
+    lbClose.focus();
+  };
+  const close = () => {
+    lb.classList.remove('on');
+    document.body.style.overflow = '';
+    lbImg.removeAttribute('src');
+    if (last) last.focus();
+  };
+  document.addEventListener('click', e => { const b = e.target.closest('.zoom'); if (b) open(b); });
+  lb.addEventListener('click', e => { if (e.target === lb || e.target === lbClose) close(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && lb.classList.contains('on')) close(); });
+
+  const links = [...document.querySelectorAll('.nav a[href^="#"]:not(.home)')];
+  const byId = new Map(links.map(a => [a.getAttribute('href').slice(1), a]));
+  const seen = new Set();
+  const spy = new IntersectionObserver(entries => {
+    for (const en of entries) en.isIntersecting ? seen.add(en.target.id) : seen.delete(en.target.id);
+    links.forEach(a => a.removeAttribute('aria-current'));
+    const id = [...byId.keys()].find(k => seen.has(k));
+    if (id) byId.get(id).setAttribute('aria-current', 'true');
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  byId.forEach((a, id) => { const s = document.getElementById(id); if (s) spy.observe(s); });
+}
+</script>
+</body>
+</html>
